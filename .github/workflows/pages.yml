@@ -1,0 +1,44 @@
+name: Deploy review site to GitHub Pages
+
+# TEMPORARY review deploy (Dec 2026) until the site launches on Netlify.
+# Publishes the committed site under /<repo-name>/ via
+# scripts/pages-export.js, which rewrites root-relative links for that
+# sub-path. Delete this workflow once Netlify is live.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Export site for the Pages sub-path
+        run: node scripts/pages-export.js "/${{ github.event.repository.name }}" _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
