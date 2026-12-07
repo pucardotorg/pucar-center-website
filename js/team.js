@@ -30,7 +30,7 @@
     photoEl.src = p.photo;
     photoEl.alt = p.name;
     nameEl.textContent = p.name;
-    roleEl.textContent = p.role + " · PUCAR";
+    roleEl.textContent = p.role + " · PUCAR Centre";
     bodyEl.innerHTML = "";
     var para = document.createElement("p");
     para.textContent = p.bio || "";

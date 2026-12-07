@@ -1,0 +1,16 @@
+{
+  "name": "Pooja HP",
+  "role": "Software Engineer, PUCAR Centre",
+  "organisation": "Agami",
+  "photo": "/assets/contributors/pooja-hp.jpg",
+  "email": "",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/pooja-h-p-9b6854210/"
+    }
+  ],
+  "source": "Slack DM, Nov 2026",
+  "published": true,
+  "body": "Pooja HP is a software engineer working with AI technologies. Currently at the PUCAR Centre, she works on building technology for the justice ecosystem in India. Previously, she worked at Reckonsys, contributing to AI-powered products at different stages of development, from early prototypes to production systems, with a focus on backend engineering."
+}

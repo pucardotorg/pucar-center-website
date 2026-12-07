@@ -2396,6 +2396,67 @@ when shared in Slack, iMessage, WhatsApp, X, LinkedIn, etc.
 
 ## 7b. WHERE WE LEFT OFF — read this first
 
+### Copy doc alignment (7 Dec 2026)
+
+Copy and structure now follow the Google Doc "Website Copy: PUCAR – Centre
+for Digital Innovation in Justice" (homepage draft, 27 Nov 2026). Where the
+doc offered alternatives, the first option was used.
+
+- **Name:** "PUCAR – Centre for Digital Innovation in Justice" in the footer
+  and on /about/; "the PUCAR Centre" everywhere else (British "Centre").
+- **Nav:** About, Our Expertise, The Future We Imagine, Our Work, Thinking,
+  Partner With Us. The header "Get in touch" button is gone; the contact
+  modal now opens from the homepage's closing "For courts" card. From 641px
+  to 1100px the burger menu replaces the six-item nav.
+- **Homepage order:** hero with the Kollam proof board, Why now, The future
+  we imagine, How we think, three expertise fronts + How we partner
+  (EXPERTISE markers), Courts we partner with (map, `#courts`), Who we are
+  (WHO markers, from team.json), Thinking on court transformation (BLOG
+  markers, `#thinking`), closing CTAs. The mission band, "Ways to
+  collaborate" board and "Walk with us" section were removed; COLLAB
+  markers are now optional in the build.
+- **Expertise** is three fronts (knowledge, technology, governance) from the
+  `EXPERTISE` list; `PARTNER_STEPS` (Choose / Agree / Work alongside) is
+  shared by the homepage, /expertise/ and /for-courts/.
+- **New page /for-courts/** (`forCourtsPage()`): how a partnership works,
+  what the court owns, cost, named contact, first conversation.
+- **About** uses the doc's mission, story, what we do, governance, partners
+  and people. Per the doc, IIT Kanpur and Agami set up the Centre in 2027.
+- **Placeholders to confirm:** four of the six "future we imagine" ideas
+  (doc says to draw them from the calendar), the IIT Kanpur text mark (swap
+  in the official logo), the For Courts named contact and no-cost wording,
+  and "court studio" in the Thinking section.
+
+### PUCAR Centre rebrand (7 Dec 2026)
+
+This folder is the new **PUCAR Centre** site (PUCAR, now a Centre housed at
+IIT Kanpur). The original PUCAR site lives in a separate folder and must
+never be touched from here.
+
+- **Stand-in wordmark** (no real logo yet): live type, not an image. The real
+  PUCAR caps are `assets/pucar-mark.png` used as a CSS mask, set against
+  "Centre" in Fraunces italic (SOFT/WONK axes) and a tracked "at IIT Kanpur".
+  Markup `<span class="wordmark">` in index.html, pageShell and both journey
+  pages; CSS under "PUCAR Centre wordmark" in style.css; colours flip via
+  `--wm-*` custom props on dark sections and in the footer. The Fraunces
+  Google Fonts URL now requests `ital,opsz,wght,SOFT,WONK` for it. Swap the
+  whole span for the real logo when it exists. Mobile still shows the P mark.
+- **Expertise**: one `EXPERTISE` list in build-jobs.js drives the homepage
+  teaser (`<!-- EXPERTISE:START/END -->`, `expertiseSection()`) and the new
+  `/expertise/` page (`expertisePage()`). In nav as a dropdown. Copy is
+  PLACEHOLDER for the team to refine.
+- **About**: "About the Centre" copy, 3 stats, and the timeline is now the
+  GENESIS (`#genesis`): Jun 2020 e-Committee sub-committee → Apr 2021 draft
+  vision → 2022 final vision → Sep 2023 Cabinet approval + PUCAR born →
+  ON Courts → 2026 Centre at IIT Kanpur (month TODO). Sources in the
+  `journeyTimelineHtml()` comment.
+- **Hidden for now**: `/litigant-journey/` and `/cheque-journey/` are out of
+  the nav, footer, homepage and sitemap, and carry `noindex`. Files kept.
+- Copy sweep: institutional mentions say "PUCAR Centre"; historical ones
+  (2025 user survey, "PUCAR founded 2023", contributor bios about past work,
+  and the July 2026 SC AI-policy submission text "Submitted by PUCAR") were
+  left as the record.
+
 ### Current (10 Jul 2026)
 
 - **HOME PAGE restructured** (§3.4): intro hero → mission band (§3.4) → the

@@ -217,7 +217,7 @@ function pageShell(opts) {
 '<meta name="description" content="' + esc(opts.desc) + '" />\n' +
 '<link rel="canonical" href="' + SITE + opts.url + '" />\n' +
 '<meta property="og:type" content="website" />\n' +
-'<meta property="og:site_name" content="PUCAR" />\n' +
+'<meta property="og:site_name" content="PUCAR Centre" />\n' +
 '<meta property="og:title" content="' + esc(opts.title) + '" />\n' +
 '<meta property="og:description" content="' + esc(opts.desc) + '" />\n' +
 '<meta property="og:url" content="' + SITE + opts.url + '" />\n' +
@@ -232,7 +232,7 @@ function pageShell(opts) {
 '<meta name="twitter:image" content="' + SITE + '/assets/graph-photo.webp" />\n' +
 '<link rel="preconnect" href="https://fonts.googleapis.com" />\n' +
 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
-'<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />\n' +
+'<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />\n' +
 '<link rel="stylesheet" href="/css/style.css" />\n' +
 '<link rel="icon" type="image/png" href="/assets/pucar-new-favicon.png" />\n' +
 '<link rel="apple-touch-icon" href="/assets/pucar-new-favicon.png" />\n' +
@@ -241,18 +241,15 @@ function pageShell(opts) {
 '<script src="/js/nav.js" defer></script>\n' +
 '<script src="/js/mobile-nav.js" defer></script>\n' +
 '<header class="site-header">\n  <a class="logo" href="/">\n' +
-'    <img class="logo-light logo-light-long" src="/assets/pucar-normal-expanded.png" alt="PUCAR: Public Collective for Avoidance and Resolution of Disputes" width="777" height="93" />\n' +
-'    <img class="logo-light logo-light-short" src="/assets/logo-pucar-green.avif" alt="PUCAR" width="401" height="100" />\n' +
-'    <img class="logo-dark logo-dark-long" src="/assets/pucar-white-expanded.avif" alt="PUCAR: Public Collective for Avoidance and Resolution of Disputes" width="835" height="100" />\n' +
-'    <img class="logo-dark logo-dark-short" src="/assets/pucar-white-short.png" alt="PUCAR" width="379" height="87" />\n' +
-'    <img class="logo-p" src="/assets/pacar-p-icon.png" alt="PUCAR" width="250" height="250" />\n' +
+'    <span class="wordmark" role="img" aria-label="PUCAR Centre at IIT Kanpur"><span class="wm-pucar"></span><span class="wm-center">Centre</span><span class="wm-place"><i>at</i> IIT Kanpur</span></span>\n' +
+'    <img class="logo-p" src="/assets/pacar-p-icon.png" alt="PUCAR Centre" width="250" height="250" />\n' +
 '  </a>\n' +
 /* ecosystem switcher, same as index.html's (desktop only) */
 '  <div class="brand-switch">\n' +
 '    <button class="brand-switch-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Visit Agami and OpenNyAI"><svg viewBox="0 0 10 6" width="11" height="7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>\n' +
 '    <div class="brand-menu" role="menu" aria-label="Agami missions">\n' +
 '      <p class="brand-menu-label">Also visit</p>\n' +
-'      <a class="brand-menu-item" role="menuitem" href="https://www.agami.in" target="_blank" rel="noopener"><img src="/assets/agami-logo.svg" alt="Agami" width="692" height="162" /><span class="brand-menu-desc">A movement of ideas and people reshaping law and justice in India. PUCAR is one of its collaborative missions.</span></a>\n' +
+'      <a class="brand-menu-item" role="menuitem" href="https://www.agami.in" target="_blank" rel="noopener"><img src="/assets/agami-logo.svg" alt="Agami" width="692" height="162" /><span class="brand-menu-desc">A movement of ideas and people reshaping law and justice in India. PUCAR began as one of its collaborative missions.</span></a>\n' +
 '      <a class="brand-menu-item" role="menuitem" href="https://opennyai.org" target="_blank" rel="noopener"><img src="/assets/opennyai-logo.svg" alt="OpenNyAI" width="506" height="101" /><span class="brand-menu-desc">A sibling Agami mission building open AI public goods to transform how India accesses justice.</span></a>\n' +
 "    </div>\n  </div>\n" +
 /* SAME navbar as the homepage (extracted at build time); pages can add a
@@ -300,7 +297,7 @@ function jobPage(job) {
     title: job.title, description: job.summary,
     datePosted: job.date, validThrough: job.expiry,
     employmentType: job.stream === "Paid" ? (job.term === "Permanent" ? "FULL_TIME" : "TEMPORARY") : "VOLUNTEER",
-    hiringOrganization: { "@type": "Organization", name: "PUCAR", sameAs: "https://pucar.org" },
+    hiringOrganization: { "@type": "Organization", name: "PUCAR Centre, IIT Kanpur", sameAs: "https://pucar.org" },
     jobLocationType: /remote/i.test(job.location || "") ? "TELECOMMUTE" : undefined,
     directApply: true
   };
@@ -319,7 +316,7 @@ function jobPage(job) {
       : '    <span class="btn btn-outline is-disabled">' + esc(job.status) + "</span>\n") +
     '    <a class="btn btn-outline" href="/dristi/#collaborate">See all work</a>\n  </div>';
   return pageShell({
-    title: job.title + " | Collaborate with PUCAR",
+    title: job.title + " | Collaborate with the PUCAR Centre",
     desc: job.summary, url: job.url, jsonLd: jsonLd,
     backHref: "/dristi/#collaborate", backLabel: "← All work", main: main
   });
@@ -356,13 +353,13 @@ function contributorPage(person) {
     (taken.length ? '  <h2 class="contrib-sub">Work taken up</h2>\n  <ul class="contrib-jobs">' +
       taken.map(function (j) { return jobLine(j, j.status === "Completed" ? "Completed" : "In progress"); }).join("") + "</ul>\n" : "");
   return pageShell({
-    title: person.name + " | PUCAR contributor",
+    title: person.name + " | PUCAR Centre contributor",
     desc: ((person.role || person.organisation) ? [person.role, person.organisation].filter(Boolean).join(", ") + ". " : "") +
-      "Contributor to the PUCAR collective.",
+      "Contributor to the PUCAR Centre collective.",
     url: person.url,
     jsonLd: { "@context": "https://schema.org", "@type": "Person", name: person.name,
       description: [person.role, person.organisation].filter(Boolean).join(", "),
-      affiliation: { "@type": "Organization", name: person.organisation || "PUCAR" } },
+      affiliation: { "@type": "Organization", name: person.organisation || "PUCAR Centre" } },
     backHref: "/#collaborate", backLabel: "← Collaborate", main: main
   });
 }
@@ -450,7 +447,7 @@ function contributorsSection() {
 '  <div class="collab-head">\n' +
 '    <p class="beat-eyebrow">Contributors</p>\n' +
 '    <h2 class="collab-title-main">Find a collaborator.</h2>\n' +
-'    <p class="collab-sub">PUCAR is a collective of 100+ contributors from economics, legal practice, public technology, artificial intelligence, and government. Search by name or role, or filter by organisation.</p>\n' +
+'    <p class="collab-sub">The PUCAR Centre draws on a collective of 100+ contributors from economics, legal practice, public technology, artificial intelligence, and government. Search by name or role, or filter by organisation.</p>\n' +
 "  </div>\n" +
 '  <div class="collab-filters contrib-filters" id="contribFilters" hidden>\n' +
 '    <input class="contrib-search" id="contribSearch" type="search" placeholder="Search people, roles…" aria-label="Search contributors" />\n' +
@@ -500,7 +497,7 @@ function contributorsPage() {
 '  <p class="beat-eyebrow">About Contributing</p>\n' +
 '  <h1 class="job-title">Find your way into the work.</h1>\n' +
 '  <article class="job-body">\n' +
-"    <p>PUCAR's work happens in three places right now: building the DRISTI 2.0 stack, shaping how the courts use AI, and the wider collective of contributors who make both possible. Pick a thread below, or scroll through all three.</p>\n" +
+"    <p>The PUCAR Centre's work happens in three places right now: building the DRISTI 2.0 stack, shaping how the courts use AI, and the wider collective of contributors who make both possible. Pick a thread below, or scroll through all three.</p>\n" +
 "  </article>\n" +
 "</main>\n" +
 
@@ -528,11 +525,11 @@ collabBoardHtml() +
 contributorsSection() +
 "<main hidden>";
   return pageShell({
-    title: "About Contributing | PUCAR",
-    desc: "Three ways into PUCAR's work: the DRISTI 2.0 platform, the Supreme Court's AI policy, and the 100+ contributors who make up the collective.",
+    title: "About Contributing | PUCAR Centre",
+    desc: "Three ways into the PUCAR Centre's work: the DRISTI 2.0 platform, the Supreme Court's AI policy, and the 100+ contributors who make up the collective.",
     url: "/contributors/",
-    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "About contributing to PUCAR",
-      about: "Ways to contribute to the PUCAR collective" },
+    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "About contributing to the PUCAR Centre",
+      about: "Ways to contribute to the PUCAR Centre collective" },
     backHref: "/", backLabel: "← Home", main: main,
     subnav: [
       { label: "DRISTI 2.0", href: "#dristi" },
@@ -564,100 +561,159 @@ const FUNDERS = [
   ["amita-gupta", "Amita Gupta"]
 ];
 
-function aboutPage() {
-  /* Content adapted from https://pucar.org/about (July 2026). Jul 2026
-     revision: the page was a single unbroken column of prose top to
-     bottom ("can use a better layout that looks more visual" -- user
-     feedback with a screenshot of the live page). Restructured around
-     three visual beats without inventing or dropping any copy:
-       1. a stat strip right under the title (numbers the prose already
-          states, just pulled out and made big -- same "78% / 5.5 Cr"
-          treatment the story beats use for stats),
-       2. "How we work"'s three bullet paragraphs turned into a numbered
-          3-card process grid instead of a wall of bold lead-ins,
-       3. a real photo strip of the collective (reusing the homepage's
-          .collab-strip component) right before the CTAs, so "100+
-          contributors" ends on actual faces, not just a sentence. */
-  const openRoles = boardJobs.length;
-
-  const steps = [
-    { title: "Discover and empower contributors", body: "We discover, curate and empower mission-aligned contributors. Together, we identify strategic opportunities for action." },
-    { title: "Re-imagine with people at the centre", body: "We recognize systemic challenges and understand user needs. We fundamentally redesign solutions to meet those needs in the most effective and meaningful way." },
-    { title: "Co-create solutions", body: "We co-create public goods: blueprints for processes and policies, prototypes for services, data, knowledge, and technology. We support changemakers to ensure their adoption." }
+/* About page GENESIS timeline (Dec 2026 rewrite for the PUCAR Centre).
+   Started life as "Our journey" (Oct 2026, from two PUCAR deck slides);
+   now told from the pandemic-era eCourts Phase III vision to the Centre at
+   IIT Kanpur. Public sources for the added/corrected items:
+   - Jun 2020 sub-committee + Apr 2021 draft: the e-Committee's Draft Vision
+     Document (Phase III) and its MyGov consultation page.
+   - 2022 final "Digital Courts: Vision & Roadmap": ecommitteesci.gov.in.
+   - 13 Sep 2023 Cabinet approval, Rs 7,210 crore: PIB / LiveLaw.
+   - 16 Aug 2024 inauguration by Justice B.R. Gavai: LiveLaw. (The deck said
+     "Apr 2024"; public sources say August, so August is used here.)
+   - 20 Nov 2024 go-live in Kollam: Bar & Bench, pucar.org/dristi.
+   TODO(confirm): the month the Centre at IIT Kanpur was formally set up.
+   The spine is a free-standing axis (never a one-edge card border, see
+   CLAUDE.md); its green fill + card reveals are driven by
+   js/about-journey.js. */
+function journeyTimelineHtml() {
+  const ACTS = [
+    { act: "Act I", name: "A vision, written in a pandemic", items: [
+      { m: "Jun", y: "2020", t: "The e-Committee convenes",
+        b: "With courtrooms shut by COVID-19, the Supreme Court e-Committee, chaired by Dr. Justice D.Y. Chandrachud, sets up an expert sub-committee to envision Phase III of the eCourts project. Agami co-founder Supriya Sankaran is among its members.",
+        f: "Supreme Court e-Committee" },
+      { m: "Apr", y: "2021", t: "A vision, open to all",
+        b: "The Draft Vision Document for eCourts Phase III is released for public comment. It imagines courts as platforms: shared digital infrastructure on which people-centric services can be built. Over 2,000 responses come in.",
+        f: "Draft Vision Document", big: true },
+      { m: "Jun", y: "2021", t: "A seat at the table",
+        b: "Appointed as Expert Member to the Supreme Court e-Committee, to help carry the Phase III vision from draft to final.",
+        f: "Expert Member" },
+      { m: "", y: "2022", t: "Digital Courts: Vision and Roadmap",
+        b: "The e-Committee publishes the final Phase III vision, built on a simple idea: build shared digital infrastructure, and let solutions emerge rapidly from the ecosystem.",
+        f: "Final vision published" }
+    ] },
+    { act: "Act II", name: "From vision to policy", items: [
+      { m: "Sep", y: "2023", t: "The vision becomes policy",
+        b: "The Union Cabinet approves eCourts Phase III as a four-year scheme. The same year, PUCAR is born as a public collective, anchored by Agami, to help make the vision real.",
+        f: "\u20b97,210 Cr approved", big: true },
+      { m: "Jan", y: "2024", t: "A mandate to build",
+        b: "In-principle approval from the Supreme Court e-Committee to redesign how cheque bouncing and motor vehicle compensation cases are resolved.",
+        f: "3 states" }
+    ] },
+    { act: "Act III", name: "Proving it works", items: [
+      { m: "Aug", y: "2024", t: "The court that never closes",
+        b: "As knowledge partner to the High Court of Kerala, we help launch India\u2019s first 24x7 ON Court, dedicated to cheque dishonour cases. Justice B.R. Gavai of the Supreme Court inaugurates it.",
+        f: "24x7 ON Court, Kollam", big: true },
+      { m: "Nov", y: "2024", t: "Live, and built in the open",
+        b: "The ON Court in Kollam starts hearing cases on DRISTI, the first open source case management platform built for people-centric courts.",
+        f: "Open source", href: "/dristi/", link: "Explore DRISTI" },
+      { m: "Jul", y: "2025", t: "From one court to two districts",
+        b: "Approval to scale the ON Court to all of Kollam and Thrissur in Kerala.",
+        f: "Kollam + Thrissur" },
+      { m: "Jan", y: "2026", t: "Beyond Kerala",
+        b: "Jurisdiction expanded to the whole of Kollam, and MoUs signed with the Punjab & Haryana High Court and the Gujarat High Court to launch ON Courts in their states.",
+        f: "3 High Courts", big: true }
+    ] },
+    { act: "Act IV", name: "Becoming a Centre", items: [
+      { m: "", y: "2027", t: "The PUCAR Centre at IIT Kanpur",
+        b: "IIT Kanpur and Agami set up the PUCAR Centre to carry this work to courts across India, bringing together IIT Kanpur\u2019s strength in technology and research and Agami\u2019s hands-on experience in shaping dispute resolution systems.",
+        f: "IIT Kanpur + Agami", big: true, href: "/expertise/", link: "See our expertise" }
+    ] }
   ];
-  const stepsHtml = steps.map(function (s, i) {
+  const acts = ACTS.map(function (a) {
+    return '      <li class="aj-act"><span class="aj-act-pill"><b>' + esc(a.act) + "</b>" + esc(a.name) + "</span></li>\n" +
+      a.items.map(function (it) {
+        return '      <li class="aj-item">\n' +
+          '        <p class="aj-when">' + (it.m ? '<span class="aj-month">' + esc(it.m) + "</span>" : "") + '<span class="aj-year">' + esc(it.y) + "</span></p>\n" +
+          '        <span class="aj-node" aria-hidden="true"></span>\n' +
+          '        <div class="aj-card">\n' +
+          '          <span class="aj-fact' + (it.big ? " is-big" : "") + '">' + esc(it.f) + "</span>\n" +
+          "          <h3>" + esc(it.t) + "</h3>\n" +
+          "          <p>" + esc(it.b) + "</p>\n" +
+          (it.href ? '          <a class="aj-link" href="' + esc(it.href) + '">' + esc(it.link) + ' <span aria-hidden="true">&rarr;</span></a>\n' : "") +
+          "        </div>\n      </li>\n";
+      }).join("");
+  }).join("");
+  return '<section class="about-journey" id="genesis" aria-labelledby="ajTitle">\n' +
+    '  <div class="aj-inner">\n' +
+    '    <p class="beat-eyebrow">Our story</p>\n' +
+    '    <h2 class="aj-title" id="ajTitle">From a pandemic-era vision to the PUCAR Centre.</h2>\n' +
+    '    <p class="aj-sub">In 2020, with courts shut by COVID-19, the Supreme Court e-Committee began imagining the next phase of India\u2019s eCourts. That vision became national policy, then India\u2019s first 24x7 ON Court in Kerala, and now the PUCAR Centre at IIT Kanpur.</p>\n' +
+    '    <div class="aj-track">\n' +
+    '      <div class="aj-spine" aria-hidden="true"><span class="aj-spine-fill"></span></div>\n' +
+    '      <ol class="aj-list">\n' + acts +
+    '        <li class="aj-act aj-next"><span class="aj-act-pill"><b>Next</b>More dispute types, more courts</span><a class="aj-link" href="/for-courts/">Bring us your challenge <span aria-hidden="true">&rarr;</span></a></li>\n' +
+    "      </ol>\n    </div>\n  </div>\n" +
+    '  <script src="/js/about-journey.js" defer></script>\n' +
+    "</section>\n";
+}
+
+function aboutPage() {
+  /* Dec 2026: rebuilt around the "Who we are" / "What we do" copy in the
+     PUCAR Centre website doc (27 Nov 2026). The full name, "PUCAR –
+     Centre for Digital Innovation in Justice", is used here and in the
+     footer; "the PUCAR Centre" everywhere else (doc's site-wide rule). */
+  const DO = [
+    { t: "Reimagine justice", b: "We study how disputes arise and are resolved, and imagine new ways for justice to work, grounded in evidence." },
+    { t: "Transform courts", b: "As a transformation partner, we work alongside courts across knowledge, technology and governance, one dispute type at a time, until the results are achieved and sustained." },
+    { t: "Build public goods", b: "We create open-source technology, open standards and model rules that any court can adopt and build on." },
+    { t: "Grow the ecosystem", b: "We equip universities, innovators and private providers to support courts and offer new services to citizens." },
+    { t: "Bring people together", b: "We convene judges, technologists, designers and researchers, so that the people who run the system and the people who use it shape it together." }
+  ];
+  const doHtml = DO.map(function (s, i) {
     return '    <div class="about-step">\n' +
       '      <span class="about-step-num">0' + (i + 1) + '</span>\n' +
-      "      <h3>" + esc(s.title) + "</h3>\n" +
-      "      <p>" + esc(s.body) + "</p>\n" +
+      "      <h3>" + esc(s.t) + "</h3>\n" +
+      "      <p>" + esc(s.b) + "</p>\n" +
       "    </div>";
+  }).join("\n");
+  const FACTS = [
+    { id: "governance", t: "Our governance", b: "The Centre is hosted at IIT Kanpur, in partnership with Agami, and funded by philanthropy. Everything it creates (knowledge, data and technology) is a public good." },
+    { id: "partners", t: "Our partners", b: "The High Courts of Kerala, Punjab and Haryana, and Gujarat, and the funders who make the work possible." },
+    { id: "people", t: "Our people", b: "A team of system designers, data scientists, technologists, lawyers and researchers from IIT Kanpur and Agami, working with a wider community of judges, court staff and innovators." }
+  ];
+  const factsHtml = FACTS.map(function (f) {
+    return '    <div class="about-fact" id="' + f.id + '"><h3>' + esc(f.t) + "</h3><p>" + esc(f.b) + "</p></div>";
   }).join("\n");
 
   const main =
-'  <p class="beat-eyebrow">About</p>\n' +
-'  <h1 class="job-title">Transforming dispute resolution.</h1>\n' +
+'  <p class="beat-eyebrow">Who we are</p>\n' +
+'  <h1 class="job-title">PUCAR – Centre for Digital Innovation in Justice</h1>\n' +
 '  <div class="about-stats">\n' +
-    /* "100+"/"2023" are PUCAR's own real-world figures from the prose below
-       (and pucar.org), kept as literals -- NOT contributors.length, which
-       is only how many of those 100+ have a profile built out on this site
-       so far (77 as of Jul 2026, see README §6.3) and would understate the
-       real number. Open roles IS computed live: it's exactly boardJobs,
-       the same list the homepage board renders, so it can never drift out
-       of sync with what's actually posted. */
-'    <div class="about-stat"><span class="about-stat-num">100+</span><span class="about-stat-label">Contributors</span></div>\n' +
-'    <div class="about-stat"><span class="about-stat-num">2023</span><span class="about-stat-label">Founded</span></div>\n' +
-
+'    <div class="about-stat"><span class="about-stat-num">2023</span><span class="about-stat-label">PUCAR founded</span></div>\n' +
+'    <div class="about-stat"><span class="about-stat-num">3</span><span class="about-stat-label">High Courts we partner with</span></div>\n' +
+'    <div class="about-stat"><span class="about-stat-num">2027</span><span class="about-stat-label">Centre set up at IIT Kanpur</span></div>\n' +
 '  </div>\n' +
-/* "What we do" is set as a MISSION STATEMENT, not article prose ("this is
-   key information about us, don't treat like other pages"): eyebrow label,
-   the full first paragraph as display type with 'unstucks' accented, and
-   the second as supporting text. No drop cap here. */
-'  <div class="about-what">\n' +
-'    <p class="beat-eyebrow">What we do</p>\n' +
-'    <p class="about-what-statement">We are building an ecosystem that continuously fuels innovation. PUCAR <em>\u2018unstucks\u2019</em> the dispute resolution system by inspiring imagination and harnessing capacities to create new possibilities.</p>\n' +
-
+'  <div class="about-what" id="mission">\n' +
+'    <p class="beat-eyebrow">Our mission</p>\n' +
+'    <p class="about-what-statement">To transform the dispute resolution experience of every person in India, so that justice is <em>swift, predictable, seamless and accessible</em> for all.</p>\n' +
+'    <p class="about-what-support">The PUCAR Centre works at the frontier of reshaping how justice is experienced. As a transformation partner to India’s courts, it brings together IIT Kanpur’s strength in technology and research, Agami’s hands-on experience in shaping dispute resolution systems, and a wide community of judges, lawyers, court staff, technologists, designers and researchers.</p>\n' +
+'    <a class="btn btn-ghost about-what-cta" href="/expertise/">Explore our expertise</a>\n' +
 "  </div>\n" +
 "</main>\n" +
-/* full-bleed parallax drawing between "What we do" and the Why band.
-   The actual parallax translate lives in js/nav.js (About page loads it
-   like every generated page); pure decoration, hidden from AT. */
 '<section class="about-parallax" aria-hidden="true">\n' +
 '  <div class="about-parallax-img" style="background-image:url(/assets/pucar-drawing.jpg)"></div>\n' +
 "</section>\n" +
-/* full-bleed dark band: the About page finally gets the cream<->forest
-   rhythm the rest of the site runs on. Same copy, elevated: first para as
-   a lede, the "Born in 2023" line as a display pull-quote. */
 '<section class="about-why">\n' +
 '  <div class="about-why-inner">\n' +
-'    <p class="beat-eyebrow">Why PUCAR?</p>\n' +
-'    <p class="about-why-lede">The outdated processes and insular structure of our dispute resolution system have left millions disillusioned. To restore trust and reset expectations, we must actively engage diverse users and innovators in evolving resolution processes.</p>\n' +
-'    <p class="about-why-pull">Born in 2023, PUCAR is now a group of <em>100+ contributors</em> from diverse fields that include economics, legal practice, public technology, artificial intelligence, and government.</p>\n' +
+'    <p class="beat-eyebrow">Our story</p>\n' +
+'    <p class="about-why-lede">The PUCAR Centre grew out of PUCAR, a public collaborative mission anchored by Agami to partner with courts on people-centric justice. Its work with the High Court of Kerala on India’s first 24x7 ON Court showed what redesign can achieve.</p>\n' +
+'    <p class="about-why-pull">In 2027, IIT Kanpur and Agami set up the PUCAR Centre to carry this work to <em>courts across India.</em></p>\n' +
 "  </div>\n" +
 "</section>\n" +
-/* second parallax band, flush against the why band above (group shot) */
 '<section class="about-parallax" aria-hidden="true">\n' +
 '  <div class="about-parallax-img" style="background-image:url(/assets/pucar-group-shot.avif)"></div>\n' +
 "</section>\n" +
+journeyTimelineHtml() +
 '<div class="job-main about-lower">\n' +
-  /* No <p> inside this one -- just the heading, wrapped in the same
-     job-body.prose classes purely to reuse its h2 styling (display face +
-     short green rule) without also reusing the drop-cap rule, which is
-     scoped to `.prose p:first-of-type` and simply has nothing to attach to
-     here. */
-'  <div class="job-body prose about-steps-head"><h2>How we work</h2></div>\n' +
-'  <div class="about-steps">\n' + stepsHtml + "\n  </div>\n" +
-'  <article class="job-body prose no-cap">\n' +
-"    <h2>How we organise</h2>\n" +
-"    <p>We self-organise and raise resources around different opportunities that can contribute to the mission. We evolve roles, responsibilities, and processes within each opportunity to guide our efforts and invite participation from the public. Guided by the mission and values, all contributors have the autonomy and flexibility to create and manage opportunities.</p>\n" +
-"  </article>\n" +
+'  <div class="job-body prose about-steps-head" id="what-we-do"><h2>What we do</h2></div>\n' +
+'  <div class="about-steps about-steps--five">\n' + doHtml + "\n  </div>\n" +
+'  <div class="about-facts">\n' + factsHtml + "\n  </div>\n" +
 "</div>\n" +
-/* the CORE TEAM band (moved here from the old /team/ page) + the single
-   contributors strip -- the old about-strip and the "Meet the
-   contributors" outline button are gone (they duplicated it) */
 teamSection() +
 '<div class="job-main about-lower">\n' +
 '  <div class="about-funders">\n' +
-'    <p class="beat-eyebrow">Funding Contributors</p>\n' +
+'    <p class="beat-eyebrow">Funded by philanthropy</p>\n' +
 '    <div class="funder-grid">\n' +
 FUNDERS.map(function (f) {
   return '      <img src="/assets/funders/' + f[0] + '.png" alt="' + esc(f[1]) + '" title="' + esc(f[1]) + '" loading="lazy" />';
@@ -666,10 +722,17 @@ FUNDERS.map(function (f) {
 "  </div>\n" +
 "</div>\n<main hidden>";
   return pageShell({
-    title: "About PUCAR",
-    desc: "PUCAR is a public collective transforming dispute resolution in India: 100+ contributors from law, technology, economics, and government building people-centric justice.",
+    title: "Who We Are | PUCAR – Centre for Digital Innovation in Justice",
+    desc: "PUCAR – Centre for Digital Innovation in Justice is a transformation partner to India's courts, hosted at IIT Kanpur in partnership with Agami and funded by philanthropy.",
     url: "/about/",
-    jsonLd: { "@context": "https://schema.org", "@type": "AboutPage", name: "About PUCAR" },
+    jsonLd: { "@context": "https://schema.org", "@type": "AboutPage", name: "PUCAR – Centre for Digital Innovation in Justice" },
+    subnav: [
+      { label: "Mission", href: "#mission" },
+      { label: "Our story", href: "#genesis" },
+      { label: "What we do", href: "#what-we-do" },
+      { label: "Governance", href: "#governance" },
+      { label: "Team", href: "#team" }
+    ],
     backHref: "/", backLabel: "← Home", main: main
   });
 }
@@ -678,7 +741,7 @@ FUNDERS.map(function (f) {
    the homepage mirror, so the two can never drift. Both read the same
    content/resources/blog.json; on the homepage this is injected between the
    <!-- BLOG:START/END --> markers below the map. */
-function blogSection() {
+function blogSection(id) {
   const resBlog = JSON.parse(fs.readFileSync(path.join(ROOT, "content/resources/blog.json"), "utf8"));
   const blogTags = Array.from(new Set(resBlog.reduce(function (a, b) { return a.concat(b.tags || []); }, []))).sort();
   const CAL_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6h13M5 1v3M11 1v3"/></svg>';
@@ -693,11 +756,11 @@ function blogSection() {
       '  <div class="collab-foot"><span class="collab-btn">Read article</span></div>\n' +
       "</a>";
   }).join("\n");
-  return '<section class="collaborate res-section" id="blog">\n' +
+  return '<section class="collaborate res-section" id="' + (id || "blog") + '">\n' +
     '  <div class="collab-head">\n' +
-    '    <p class="beat-eyebrow">Blog</p>\n' +
-    '    <h2 class="collab-title-main">Uncover fresh perspectives.</h2>\n' +
-    '    <p class="collab-sub">Learnings, perspectives and insights published across the press and the collective’s own notes.</p>\n' +
+    '    <p class="beat-eyebrow">Thinking</p>\n' +
+    '    <h2 class="collab-title-main">Thinking on court transformation.</h2>\n' +
+    '    <p class="collab-sub">Ideas, evidence and lessons from the work, published in the press and in our own notes.</p>\n' +
     "  </div>\n" +
     '  <div class="res-tagbar" id="blogTagbar">\n' +
     '      <button type="button" class="res-tab is-active" data-tag="all">All topics</button>\n' +
@@ -775,7 +838,7 @@ function resourcesPage() {
 '  <p class="beat-eyebrow">Resources</p>\n' +
 '  <h1 class="job-title">Things worth keeping open in a tab.</h1>\n' +
 '  <article class="job-body prose no-cap">\n' +
-"    <p>Writing, data, and shared learning from the PUCAR collective.</p>\n" +
+"    <p>Writing, data, and shared learning from the PUCAR Centre and its collective.</p>\n" +
 "  </article>\n" +
 "</main>\n" +
 
@@ -809,7 +872,7 @@ blogSection() +
 '  <div class="job-modal-panel leave-panel" role="alertdialog" aria-modal="true" aria-labelledby="lmTitle">\n' +
 '    <button class="job-modal-close" type="button" data-close aria-label="Close">\u00d7</button>\n' +
 '    <p class="leave-head" id="lmTitle"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 15 14H1L8 1.8z"/><path d="M8 6.2v3.6M8 11.9h.01"/></svg>External link</p>\n' +
-'    <p class="leave-text">This link opens an external site \u2014 <strong id="lmHost"></strong>. It\u2019s a link we curated, safe to follow, and it will open in a new tab.</p>\n' +
+'    <p class="leave-text">This link opens an external site: <strong id="lmHost"></strong>. It\u2019s a link we curated, safe to follow, and it will open in a new tab.</p>\n' +
 '    <div class="cta-row leave-actions">\n' +
 '      <button class="btn btn-primary" type="button" id="lmGo">Continue</button>\n' +
 '      <button class="btn btn-outline" type="button" data-close>Stay here</button>\n' +
@@ -827,10 +890,10 @@ blogSection() +
 "</div>\n" +
 '<script src="/js/resources.js"></script>\n<script src="/js/view-toggle.js"></script>\n<main hidden>';
   return pageShell({
-    title: "Resources | PUCAR",
-    desc: "Writing, open data, policy, research, and learning circles from the PUCAR collective.",
+    title: "Resources | PUCAR Centre",
+    desc: "Writing, open data, policy, research, and learning circles from the PUCAR Centre and its collective.",
     url: "/resources/",
-    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "PUCAR resources" },
+    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "PUCAR Centre resources" },
     backHref: "/", backLabel: "← Home", main: main,
     subnav: [
       { label: "Blog", href: "#blog" },
@@ -873,9 +936,9 @@ function teamSection() {
   const wall = !TEAM_VISIBLE ? "" :
 '<section class="collaborate team-section" id="team">\n' +
 '  <div class="collab-head">\n' +
-'    <p class="beat-eyebrow">Core team</p>\n' +
-'    <h2 class="collab-title-main">The anchors.</h2>\n' +
-'    <p class="collab-sub">A small team with an outsized brief: lawyers, product builders, designers and policy minds who lead the mission day to day. Tap any card for the longer story.</p>\n' +
+'    <p class="beat-eyebrow">Meet the team</p>\n' +
+'    <h2 class="collab-title-main">The people behind the Centre.</h2>\n' +
+'    <p class="collab-sub">System designers, technologists, lawyers and researchers who lead the work day to day, alongside a wider community of judges, court staff and innovators. Tap any card for the longer story.</p>\n' +
 "  </div>\n" +
 '  <div class="team-grid" id="teamGrid">\n' + cards + "\n  </div>\n" +
 "</section>\n";
@@ -926,7 +989,7 @@ function teamPage() {
     '<meta http-equiv="refresh" content="0; url=' + target + '" />\n' +
     '<link rel="canonical" href="' + SITE + '/about/" />\n' +
     '<meta name="robots" content="noindex" />\n' +
-    "<title>About PUCAR</title>\n</head>\n<body>\n" +
+    "<title>About the PUCAR Centre</title>\n</head>\n<body>\n" +
     '<p>This page has moved to <a href="' + target + '">the About page</a>.</p>\n' +
     '<script>location.replace("' + target + '");</script>\n' +
     "</body>\n</html>\n";
@@ -1157,7 +1220,7 @@ function dristiPage() {
 '  <h1 class="job-title">The operating system for people-centric courts.</h1>\n' +
 '  <article class="job-body prose no-cap" id="what">\n' +
 "    <p>DRISTI, the Dispute Resolution Intelligent System for Transformation, is the open-source platform that powers the 24x7 ON Courts.</p>\n" +
-"    <p>Built in the open as a Digital Public Good, DRISTI is PUCAR\u2019s contribution to Phase III of India\u2019s eCourts project, which calls for exactly this: open, interoperable infrastructure, shared data standards, and reimagined processes. A litigant should be proactively informed, a lawyer should file in minutes from anywhere, a judge should act on structured information, and none of them should run pillar to post.</p>\n" +
+"    <p>Built in the open as a Digital Public Good, DRISTI is the PUCAR Centre\u2019s contribution to Phase III of India\u2019s eCourts project, which calls for exactly this: open, interoperable infrastructure, shared data standards, and reimagined processes. A litigant should be proactively informed, a lawyer should file in minutes from anywhere, a judge should act on structured information, and none of them should run pillar to post.</p>\n" +
 "  </article>\n" +
 '  <div class="job-body prose about-steps-head"><h2>Five levers of transformation</h2></div>\n' +
 '  <div class="about-steps dristi-steps">\n' + leversHtml + "\n  </div>\n" +
@@ -1399,9 +1462,9 @@ collabBoardHtml() +
 '<script src="/js/dristi.js" defer></script>\n<main hidden>';
 
   return pageShell({
-    title: "DRISTI | PUCAR",
+    title: "DRISTI | PUCAR Centre",
     mainClass: "dristi-main",
-    desc: "DRISTI is the open-source platform behind PUCAR's 24x7 ON Courts: a people-centric redesign of the court journey, live in Kollam and headed to more states.",
+    desc: "DRISTI is the open-source platform behind the 24x7 ON Courts supported by the PUCAR Centre at IIT Kanpur: a people-centric redesign of the court journey, live in Kollam and headed to more states.",
     url: "/dristi/",
     jsonLd: { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "DRISTI",
       applicationCategory: "GovernmentApplication",
@@ -1478,7 +1541,7 @@ function approachPage() {
 '  <h1 class="job-title">The court exists to serve the litigant.</h1>\n' +
 '  <article class="job-body prose no-cap" id="lens">\n' +
 "    <p>Every system gets designed around whoever it treats as its primary user. For decades, India’s courts have been designed, measured and reformed around the institution itself: its cause lists, its disposal counts, its pendency figures. The litigant, the person the whole apparatus supposedly exists for, appears in that picture only as a unit of backlog.</p>\n" +
-"    <p>PUCAR starts from the opposite premise. The litigant is the primary user of the court, and the court is a service that exists to resolve their dispute. That is not a slogan: it is a design constraint. It means every process, every hearing, every notice is judged by one question: what did this cost the person waiting for justice, and what did it move forward for them?</p>\n" +
+"    <p>The PUCAR Centre starts from the opposite premise. The litigant is the primary user of the court, and the court is a service that exists to resolve their dispute. That is not a slogan: it is a design constraint. It means every process, every hearing, every notice is judged by one question: what did this cost the person waiting for justice, and what did it move forward for them?</p>\n" +
 "    <p>Taking that lens seriously changes what you measure. Pendency is a system-centric metric: it tells you how burdened the institution is, not how any person inside it is faring. A court can improve its numbers while every litigant in it still runs pillar to post. So we measure the litigant’s experience instead, along three pillars: is the journey <strong>seamless</strong>, is it <strong>efficient</strong>, and is it <strong>predictable</strong>?</p>\n" +
 "  </article>\n" +
 "</main>\n" +
@@ -1493,13 +1556,13 @@ function approachPage() {
 shiftHtml + "\n" +
 "  </div>\n" +
 '  <div class="pillar-grid">\n' + pillarsHtml + "\n  </div>\n" +
-'  <p class="race-note approach-note">Proof points from the ON Court in Kollam: the public dashboard (July 2026) and PUCAR baseline studies of the conventional Sec 138 process.</p>\n' +
+'  <p class="race-note approach-note">Proof points from the ON Court in Kollam: the public dashboard (July 2026) and PUCAR Centre baseline studies of the conventional Sec 138 process.</p>\n' +
 "</section>\n" +
 
 '<div class="job-main about-lower" id="unit">\n' +
 '  <article class="job-body prose no-cap">\n' +
 "    <h2>Our unit of change is a case type</h2>\n" +
-"    <p>Most reform picks a court, a state or a policy as its unit and improves it a few percent at a time. PUCAR’s unit of change is a dispute type. We take one kind of case and redesign its entire journey, from the moment a dispute arises to the day it is resolved, across process, technology, rules and behaviour at once. A whole journey transformed for one case type beats a marginal gain spread thinly across all of them: it produces a working court people can see, use and demand elsewhere.</p>\n" +
+"    <p>Most reform picks a court, a state or a policy as its unit and improves it a few percent at a time. The PUCAR Centre’s unit of change is a dispute type. We take one kind of case and redesign its entire journey, from the moment a dispute arises to the day it is resolved, across process, technology, rules and behaviour at once. A whole journey transformed for one case type beats a marginal gain spread thinly across all of them: it produces a working court people can see, use and demand elsewhere.</p>\n" +
 "  </article>\n" +
 '  <div class="about-steps approach-stages">\n' + stages4Html + "\n  </div>\n" +
 '  <article class="job-body prose no-cap" id="sec138">\n' +
@@ -1514,11 +1577,11 @@ shiftHtml + "\n" +
 "</div>\n<main hidden>";
 
   return pageShell({
-    title: "Our Approach | PUCAR",
-    desc: "Why PUCAR takes a people-centric lens: litigants are the primary users of courts. We measure seamlessness, efficiency and predictability instead of pendency, and transform one case type at a time.",
+    title: "Our Approach | PUCAR Centre",
+    desc: "Why the PUCAR Centre takes a people-centric lens: litigants are the primary users of courts. We measure seamlessness, efficiency and predictability instead of pendency, and transform one case type at a time.",
     url: "/approach/",
     jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Our Approach",
-      description: "PUCAR's people-centric lens: litigant-centric metrics and case-type-level transformation" },
+      description: "The PUCAR Centre's people-centric lens: litigant-centric metrics and case-type-level transformation" },
     backHref: "/", backLabel: "← Home", main: main,
     subnav: [
       { label: "The lens", href: "#lens" },
@@ -1526,6 +1589,273 @@ shiftHtml + "\n" +
       { label: "Unit of change", href: "#unit" }
     ]
   });
+}
+
+/* ---------------- EXPERTISE (Dec 2026, PUCAR Centre) ----------------
+   Copy from "Website Copy: PUCAR – Centre for Digital Innovation in
+   Justice" (homepage draft, 27 Nov 2026): lasting transformation needs
+   change on three fronts (knowledge, technology, governance). One list
+   drives BOTH the homepage (expertiseSection(), injected between the
+   <!-- EXPERTISE:START/END --> markers in index.html, together with the
+   "How we partner" steps) and the full /expertise/ page, so they can never
+   drift. Cards are soft-shadowed with a uniform hairline border and a
+   filled number badge: no one-edge accent borders (CLAUDE.md). */
+const EX_ICONS = {
+  knowledge: '<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.6 5.6M7.6 11.6l2 2 3.8-4.4"/>',
+  technology: '<rect x="2.8" y="4" width="18.4" height="12.6" rx="2.2"/><path d="M8 20.6h8M12 16.6v4M9.4 8.4 7.2 10.3l2.2 1.9M14.6 8.4l2.2 1.9-2.2 1.9"/>',
+  governance: '<path d="M3 9.2 12 4l9 5.2H3Z"/><path d="M5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3 20.5h18M4 17.8h16"/>'
+};
+function exIcon(id) {
+  return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + EX_ICONS[id] + "</svg>";
+}
+
+const EXPERTISE = [
+  { id: "knowledge", t: "Knowledge", tag: "Understanding what to change",
+    short: "Using data, research and the experience of users to find where justice breaks down, and to re-engineer processes in new ways.",
+    items: [
+      { t: "Diagnostics and data analytics", b: "Studying court data to find where litigants and courts face friction and delay." },
+      { t: "Process re-engineering", b: "Redesigning the life of a case, from filing to final order, around the litigant, one dispute type at a time." },
+      { t: "Research", b: "Drawing on best practices from around the world, lessons from other sectors, and research with the people who use courts." }
+    ],
+    proof: "With the High Court of Kerala, redesigning the cheque dishonour journey at the 24x7 ON Court in Kollam cut the average time to disposal from 2 years to 8 months.",
+    href: "/dristi/", link: "See the Kollam story" },
+  { id: "technology", t: "Technology", tag: "Building the tools that make change possible",
+    short: "Open-source court technology that courts own, and standards for court systems and the responsible use of AI.",
+    items: [
+      { t: "Technology design and architecture", b: "Designing, building and maintaining open-source court technology, such as DRISTI, that any court can adopt and own." },
+      { t: "Standards and benchmarks", b: "Developing specifications for court systems and measures of performance, including for the responsible use of AI in support of judges." }
+    ],
+    proof: "DRISTI, open-source and built as a digital public good, runs the 24x7 ON Court in Kollam.",
+    href: "/dristi/", link: "Explore DRISTI" },
+  { id: "governance", t: "Governance", tag: "Helping courts lead, sustain and evolve change themselves",
+    short: "Helping courts lead, monitor and sustain change, build the capacity of their teams, and decide what to build or procure.",
+    items: [
+      { t: "Transformation roadmaps", b: "Helping courts set priorities, plan change in phases, and put in place the governance to lead it." },
+      { t: "Monitoring and evaluation", b: "Tracking progress against agreed measures of success, so courts can see what is working and keep improving." },
+      { t: "Capacity building", b: "Training judges, court staff and technical teams to run, maintain and evolve new systems, and to decide what to build in-house and what to procure from the ecosystem." },
+      { t: "Rules and policy design", b: "Drafting model rules of practice, procedures and policies that help reform last and spread." }
+    ],
+    proof: "Draft Model Rules of Practice for 24x7 ON Courts, open for public inputs, that any High Court could adopt.",
+    href: "/model-rules/", link: "See the Model Rules" }
+];
+
+/* "How we partner with courts": homepage, /expertise/ and /for-courts/ */
+const PARTNER_LEAD = "Courts own every decision; we bring the evidence, methods and experience to make change work.";
+const PARTNER_STEPS = [
+  { t: "Choose", b: "a dispute type where change matters most." },
+  { t: "Agree", b: "clear measures of success, such as time to disposal and effective hearings." },
+  { t: "Work alongside", b: "the court until results are achieved and sustained." }
+];
+function partnerStepsHtml() {
+  return '<ol class="partner-steps">\n' + PARTNER_STEPS.map(function (s, i) {
+    return '  <li class="partner-step"><span class="ex-num">0' + (i + 1) + '</span><p><strong>' + esc(s.t) + "</strong> " + esc(s.b) + "</p></li>";
+  }).join("\n") + "\n</ol>\n";
+}
+
+/* homepage: three expertise cards + how we partner (between EXPERTISE:START/END) */
+function expertiseSection() {
+  const cards = EXPERTISE.map(function (e, i) {
+    return '      <li><a class="ex-card" href="/expertise/#' + e.id + '">\n' +
+      '        <span class="ex-card-top"><span class="ex-num">0' + (i + 1) + '</span><span class="ex-icon">' + exIcon(e.id) + "</span></span>\n" +
+      '        <span class="ex-card-title">' + esc(e.t) + "</span>\n" +
+      '        <span class="ex-card-tag">' + esc(e.tag) + "</span>\n" +
+      '        <span class="ex-card-body">' + esc(e.short) + "</span>\n" +
+      '        <span class="ex-card-more">Learn more <span aria-hidden="true">&rarr;</span></span>\n' +
+      "      </a></li>";
+  }).join("\n");
+  return '<section class="expertise" id="expertise" aria-labelledby="expertiseTitle">\n' +
+    '  <div class="expertise-inner">\n' +
+    '    <div class="expertise-head">\n' +
+    '      <p class="beat-eyebrow">Our areas of expertise</p>\n' +
+    '      <h2 class="expertise-title" id="expertiseTitle">Lasting transformation needs change on <em>three fronts.</em></h2>\n' +
+    '      <p class="expertise-lead">The PUCAR Centre brings expertise across all three, drawing on IIT Kanpur, Agami and its wider community.</p>\n' +
+    "    </div>\n" +
+    '    <ol class="ex-grid">\n' + cards + "\n    </ol>\n" +
+    "  </div>\n" +
+    "</section>\n" +
+    '<section class="partner" id="partner" aria-labelledby="partnerTitle">\n' +
+    '  <div class="partner-inner">\n' +
+    '    <div class="partner-head">\n' +
+    '      <p class="beat-eyebrow">How we partner with courts</p>\n' +
+    '      <h2 class="section-title" id="partnerTitle">Courts own every decision.</h2>\n' +
+    '      <p class="expertise-lead">We bring the evidence, methods and experience to make change work.</p>\n' +
+    '      <div class="cta-row"><a class="btn btn-primary btn-with-icon" href="/for-courts/">Bring us your challenge <span class="btn-arrow" aria-hidden="true">&rarr;</span></a></div>\n' +
+    "    </div>\n" +
+    "    " + partnerStepsHtml() +
+    "  </div>\n" +
+    "</section>\n";
+}
+
+function expertisePage() {
+  const areas = EXPERTISE.map(function (e, i) {
+    return '<section class="ex-area" id="' + e.id + '" aria-labelledby="ex-' + e.id + '">\n' +
+      '  <div class="ex-area-main">\n' +
+      '    <span class="ex-card-top"><span class="ex-num">0' + (i + 1) + '</span><span class="ex-icon">' + exIcon(e.id) + "</span></span>\n" +
+      '    <h2 class="ex-area-title" id="ex-' + e.id + '">' + esc(e.t) + "</h2>\n" +
+      '    <p class="ex-area-short">' + esc(e.tag) + "</p>\n" +
+      '    <p class="ex-area-body">' + esc(e.short) + "</p>\n" +
+      '    <div class="ex-proof">\n' +
+      '      <p class="ex-side-label">In practice</p>\n' +
+      "      <p>" + esc(e.proof) + "</p>\n" +
+      '      <a class="aj-link" href="' + esc(e.href) + '">' + esc(e.link) + ' <span aria-hidden="true">&rarr;</span></a>\n' +
+      "    </div>\n" +
+      "  </div>\n" +
+      '  <div class="ex-area-side">\n' +
+      '    <p class="ex-side-label">What we bring</p>\n' +
+      '    <ul class="ex-items">\n' + e.items.map(function (d) {
+        return '      <li><h3>' + esc(d.t) + "</h3><p>" + esc(d.b) + "</p></li>";
+      }).join("\n") + "\n    </ul>\n" +
+      "  </div>\n" +
+      "</section>";
+  }).join("\n");
+
+  const main =
+'  <p class="beat-eyebrow">Our expertise</p>\n' +
+'  <h1 class="job-title">A transformation partner to courts.</h1>\n' +
+'  <div class="about-what ex-intro">\n' +
+'    <p class="about-what-statement">Lasting transformation needs change on three fronts: <em>knowledge, technology and governance.</em></p>\n' +
+'    <p class="about-what-support">The PUCAR Centre brings expertise across all three, drawing on IIT Kanpur, Agami and its wider community, and works alongside court teams one dispute type at a time.</p>\n' +
+"  </div>\n" +
+"</main>\n" +
+'<div class="ex-areas">\n' + areas + "\n</div>\n" +
+'<div class="job-main about-lower" id="partner">\n' +
+'  <div class="job-body prose about-steps-head"><h2>How we partner with courts</h2></div>\n' +
+'  <p class="partner-lead">' + esc(PARTNER_LEAD) + "</p>\n" +
+partnerStepsHtml() +
+'  <div class="cta-row">\n' +
+'    <a class="btn btn-primary" href="/for-courts/">Bring us your challenge</a>\n' +
+'    <a class="btn btn-ghost" href="/about/">Who we are</a>\n' +
+"  </div>\n" +
+"</div>\n<main hidden>";
+
+  return pageShell({
+    title: "Our Expertise | PUCAR Centre",
+    desc: "The PUCAR Centre is a transformation partner to courts, with expertise across knowledge, technology and governance.",
+    url: "/expertise/",
+    jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Our Expertise",
+      description: "How the PUCAR Centre partners with courts across knowledge, technology and governance" },
+    backHref: "/", backLabel: "← Home", main: main,
+    subnav: [
+      { label: "Knowledge", href: "#knowledge" },
+      { label: "Technology", href: "#technology" },
+      { label: "Governance", href: "#governance" },
+      { label: "How we partner", href: "#partner" }
+    ]
+  });
+}
+
+/* ---------------- FOR COURTS (Dec 2026) ----------------
+   The "For Courts" page the copy doc asks for: how a partnership works,
+   what the court owns, no cost, a named contact, what a first conversation
+   looks like, and the invitation. PLACEHOLDER COPY drafted from the doc.
+   TODO(confirm): the named contact (name and role) and the no-cost wording. */
+function forCourtsPage() {
+  const OWNS = [
+    ["Every decision", "What to change, in what order, and when. We advise; the court decides."],
+    ["The process and the rules", "Redesigned workflows and rules of practice are the court’s own, written with its judges and staff."],
+    ["The technology and the data", "Open-source tools with no lock-in, run on the court’s terms, and the data stays the court’s."],
+    ["The results", "Progress is measured against the measures of success the court agrees, and reported back to it."]
+  ];
+  const FIRST = [
+    "An hour, in person or online, with the people who run the court day to day.",
+    "You tell us where justice breaks down for litigants in your court.",
+    "We share what we have seen work in other courts, and the evidence behind it.",
+    "Together, we decide whether to start, and with which dispute type."
+  ];
+  const ownsHtml = OWNS.map(function (o) {
+    return '    <div class="fc-own"><h3>' + esc(o[0]) + "</h3><p>" + esc(o[1]) + "</p></div>";
+  }).join("\n");
+  const mail = "mailto:collaborate@pucar.org?subject=" + encodeURIComponent("A challenge for the PUCAR Centre");
+
+  const main =
+'  <p class="beat-eyebrow">For courts</p>\n' +
+'  <h1 class="job-title">Bring us your court’s hardest challenge.</h1>\n' +
+'  <div class="about-what ex-intro">\n' +
+'    <p class="about-what-statement">The PUCAR Centre is a <em>transformation partner</em> to courts. We work alongside court teams, one dispute type at a time, until the results are achieved and sustained.</p>\n' +
+'    <div class="cta-row"><a class="btn btn-primary" href="' + mail + '">Start a conversation</a></div>\n' +
+"  </div>\n" +
+"</main>\n" +
+'<div class="job-main about-lower">\n' +
+'  <section class="fc-block" id="how">\n' +
+'    <div class="job-body prose about-steps-head"><h2>How a partnership works</h2></div>\n' +
+'    <p class="partner-lead">' + esc(PARTNER_LEAD) + "</p>\n" +
+partnerStepsHtml() +
+"  </section>\n" +
+'  <section class="fc-block" id="owns">\n' +
+'    <div class="job-body prose about-steps-head"><h2>What the court owns</h2></div>\n' +
+'    <div class="fc-owns">\n' + ownsHtml + "\n    </div>\n" +
+"  </section>\n" +
+'  <section class="fc-block fc-pair" id="cost">\n' +
+'    <div class="fc-note">\n' +
+'      <p class="ex-side-label">What it costs</p>\n' +
+'      <h3>Nothing.</h3>\n' +
+'      <p>The PUCAR Centre is funded by philanthropy, so there is no cost to the court for our work. Everything we create (knowledge, data and technology) is a public good.</p>\n' +
+"    </div>\n" +
+'    <div class="fc-note">\n' +
+'      <p class="ex-side-label">A named contact</p>\n' +
+/* TODO(confirm): name and role of the court partnerships contact */
+'      <h3>One person, from the first conversation on.</h3>\n' +
+'      <p>Every court we partner with has one named contact at the Centre, who stays with the work from the first conversation to the results. Write to <a href="' + mail + '">collaborate@pucar.org</a>.</p>\n' +
+"    </div>\n" +
+"  </section>\n" +
+'  <section class="fc-block" id="first">\n' +
+'    <div class="job-body prose about-steps-head"><h2>What a first conversation looks like</h2></div>\n' +
+'    <ol class="fc-first">\n' + FIRST.map(function (f) { return "      <li>" + esc(f) + "</li>"; }).join("\n") + "\n    </ol>\n" +
+"  </section>\n" +
+'  <div class="fc-invite">\n' +
+'    <p class="fc-invite-title">Bring us your court’s hardest challenge.</p>\n' +
+'    <div class="cta-row">\n' +
+'      <a class="btn btn-primary" href="' + mail + '">Start a conversation</a>\n' +
+'      <a class="btn btn-ghost" href="/expertise/">See our expertise</a>\n' +
+"    </div>\n" +
+"  </div>\n" +
+"</div>\n<main hidden>";
+
+  return pageShell({
+    title: "For Courts | PUCAR Centre",
+    desc: "How a partnership with the PUCAR Centre works: the court owns every decision, there is no cost, and one named contact works alongside you. Bring us your court's hardest challenge.",
+    url: "/for-courts/",
+    jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "For Courts",
+      description: "How courts partner with the PUCAR Centre" },
+    backHref: "/", backLabel: "← Home", main: main,
+    subnav: [
+      { label: "How it works", href: "#how" },
+      { label: "What you own", href: "#owns" },
+      { label: "Cost and contact", href: "#cost" },
+      { label: "First conversation", href: "#first" }
+    ]
+  });
+}
+
+/* ---------------- WHO WE ARE (homepage) ----------------
+   Between <!-- WHO:START/END --> in index.html: the doc's "Who we are"
+   paragraph, the IIT Kanpur and Agami marks, and a "Meet the team" strip
+   built from content/team/team.json (photos and roles). */
+function whoSection() {
+  const team = JSON.parse(fs.readFileSync(path.join(ROOT, "content/team/team.json"), "utf8"));
+  const people = team.map(function (p) {
+    return '      <li class="who-person"><img src="' + esc(p.photo) + '" alt="" loading="lazy" width="120" height="120" /><span class="who-name">' + esc(p.name) + '</span><span class="who-role">' + esc(p.role) + "</span></li>";
+  }).join("\n");
+  return '<section class="who" id="who" aria-labelledby="whoTitle">\n' +
+    '  <div class="who-inner">\n' +
+    '    <div class="who-copy">\n' +
+    '      <p class="beat-eyebrow">Who we are</p>\n' +
+    '      <h2 class="section-title" id="whoTitle">A transformation partner to <em>India’s courts.</em></h2>\n' +
+    "      <p>The PUCAR Centre works at the frontier of reshaping how justice is experienced. As a transformation partner to India’s courts, it brings together IIT Kanpur’s strength in technology and research, Agami’s hands-on experience in shaping dispute resolution systems, and a wide community of judges, lawyers, court staff, technologists, designers and researchers. It is funded by philanthropy, and everything it creates is a public good.</p>\n" +
+    '      <div class="who-logos">\n' +
+    /* TODO(logo): swap the text mark for IIT Kanpur's official logo file */
+    '        <span class="iitk-mark" role="img" aria-label="IIT Kanpur"><span class="iitk-mark-seal" aria-hidden="true">IIT</span><span class="iitk-mark-name">IIT Kanpur</span></span>\n' +
+    '        <a class="who-agami" href="https://www.agami.in" target="_blank" rel="noopener"><img src="/assets/agami-logo.svg" alt="Agami" width="692" height="162" /></a>\n' +
+    "      </div>\n" +
+    '      <a class="mission-card-link" href="/about/">More about who we are</a>\n' +
+    "    </div>\n" +
+    '    <div class="who-team">\n' +
+    '      <p class="ex-side-label">Meet the team</p>\n' +
+    '      <ul class="who-people">\n' + people + "\n      </ul>\n" +
+    '      <a class="mission-card-link" href="/about/#team">Meet the whole team</a>\n' +
+    "    </div>\n" +
+    "  </div>\n" +
+    "</section>\n";
 }
 
 /* ---------------- careers: open roles (July 2026) ----------------
@@ -1583,7 +1913,7 @@ function hiringInlineHtml() {
     { t: "Coding challenge", d: "A short, real-shaped task you complete in your own time." },
     { t: "Pair coding", d: "Build something live with one of our engineers. Your tools and AI are welcome." },
     { t: "Interview with the Tech Lead", d: "A deeper look at systems, trade-offs and how you work." },
-    { t: "Interview with the PUCAR team", d: "Mission, collaboration, and working with courts and stakeholders." }
+    { t: "Interview with the PUCAR Centre team", d: "Mission, collaboration, and working with courts and stakeholders." }
   ];
   var steps = STEPS.map(function (s, i) {
     return '<li><span class="jhs-node">' + (i + 1) + '</span>' +
@@ -1605,7 +1935,7 @@ function careerPage(role) {
     "@context": "https://schema.org", "@type": "JobPosting",
     title: role.title, description: role.summary, datePosted: role.posted,
     employmentType: role.type === "Permanent" ? "FULL_TIME" : role.type === "Part-time" ? "PART_TIME" : "VOLUNTEER",
-    hiringOrganization: { "@type": "Organization", name: "PUCAR", sameAs: "https://pucar.org" },
+    hiringOrganization: { "@type": "Organization", name: "PUCAR Centre, IIT Kanpur", sameAs: "https://pucar.org" },
     jobLocationType: /remote/i.test(role.location || "") ? "TELECOMMUTE" : undefined,
     directApply: true
   };
@@ -1632,7 +1962,7 @@ function careerPage(role) {
     (role.pdf ? '    <a class="btn btn-ghost" href="' + esc(role.pdf) + '" download>Download JD (PDF)</a>\n' : '') +
     '    <a class="btn btn-outline" href="/careers/">All roles</a>\n  </div>';
   return pageShell({
-    title: role.title + " | Careers at PUCAR",
+    title: role.title + " | Careers at the PUCAR Centre",
     desc: role.summary, url: role.url, jsonLd: jsonLd,
     backHref: "/careers/", backLabel: "← Open roles", main: main
   });
@@ -1644,7 +1974,7 @@ function hiringProcessHtml() {
     { t: "Coding challenge", d: "A short, real-shaped task you complete in your own time." },
     { t: "Pair coding", d: "Build something live with one of our engineers. Your tools and AI are welcome." },
     { t: "Interview with the Tech Lead", d: "A deeper look at systems, trade-offs and how you work." },
-    { t: "Interview with the PUCAR team", d: "Mission, collaboration, and working with courts and stakeholders." }
+    { t: "Interview with the PUCAR Centre team", d: "Mission, collaboration, and working with courts and stakeholders." }
   ];
   var steps = STEPS.map(function (s, i) {
     return '    <li class="hiring-step">' +
@@ -1737,9 +2067,9 @@ function careersPage() {
   const main =
 "</main>\n" +
 
-'<section class="collaborate careers-board careers-board-lead" id="roles">\n' +
+'<section class="careers-board careers-board-lead" id="roles">\n' +
 '  <div class="collab-head">\n' +
-'    <h2 class="collab-title-main">Careers at PUCAR</h2>\n' +
+'    <h2 class="collab-title-main">Careers at the PUCAR Centre</h2>\n' +
 (noRoles
   ? '    <p class="collab-sub">We are not hiring for any roles right now. Check back soon: when the next seats open, they will be posted here.</p>\n'
   : allClosed
@@ -1754,17 +2084,17 @@ jdSources + "\n" + jdModal + "\n" +
 "<main hidden>";
 
   return pageShell({
-    title: "Careers | PUCAR",
+    title: "Careers | PUCAR Centre",
     mainClass: "dristi-main careers-lean",
     desc: noRoles
-      ? "No roles are currently available at PUCAR, the collective behind India's 24x7 people-centric ON Courts. New seats will be posted here when they open."
+      ? "No roles are currently available at the PUCAR Centre at IIT Kanpur, the team behind India's 24x7 people-centric ON Courts. New seats will be posted here when they open."
       : allClosed
-        ? "Applications are currently closed for roles at PUCAR, the collective behind India's 24x7 people-centric ON Courts. The role briefs stay up, and we will post here when hiring reopens."
-        : "Help build the future of courts. Permanent roles at PUCAR, the collective behind India's 24x7 people-centric ON Courts.",
+        ? "Applications are currently closed for roles at the PUCAR Centre at IIT Kanpur, the team behind India's 24x7 people-centric ON Courts. The role briefs stay up, and we will post here when hiring reopens."
+        : "Help build the future of courts. Permanent roles at the PUCAR Centre at IIT Kanpur, the team behind India's 24x7 people-centric ON Courts.",
     url: "/careers/",
-    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Careers at PUCAR",
-      description: noRoles ? "Roles at PUCAR, none currently available"
-        : allClosed ? "Roles at PUCAR, applications currently closed" : "Open permanent roles at PUCAR" },
+    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Careers at the PUCAR Centre",
+      description: noRoles ? "Roles at the PUCAR Centre, none currently available"
+        : allClosed ? "Roles at the PUCAR Centre, applications currently closed" : "Open permanent roles at the PUCAR Centre" },
     backHref: "/", backLabel: "← Home", main: main
   });
 }
@@ -1873,26 +2203,26 @@ function scSubmissionHtml() {
 function scPolicyPage() {
   const main =
 '  <div class="sc-hero-inner">\n' +
-'  <p class="beat-eyebrow">PUCAR // AI in courts</p>\n' +
+'  <p class="beat-eyebrow">PUCAR Centre // AI in courts</p>\n' +
 '  <h1 class="job-title">Our comments on the SC&rsquo;s AI policy.</h1>\n' +
 '  <article class="job-body prose">\n' +
 "    <p>On 3 June 2026, the Supreme Court's Artificial Intelligence Committee published the draft Regulations for Use of Artificial Intelligence (AI) in Courts, 2026, a first-of-its-kind framework covering the Supreme Court, all High Courts, subordinate courts, tribunals, and statutory bodies performing adjudicatory roles.</p>\n" +
 "    <p>The draft rests on a simple hierarchy: AI may assist, but never adjudicate. It permits AI for research, summarisation, translation, transcription, scheduling, litigant-assistance chatbots, and court analytics, and absolutely prohibits AI-only decisions, AI-based risk scoring for bail or credibility, predictive profiling, surveillance of judges or lawyers, and undisclosed AI-generated evidence. Lawyers must disclose AI use in filings, and a permanent Apex Body at the Supreme Court would approve and supervise tools across the system.</p>\n" +
-'    <p>The Court&rsquo;s public feedback window has now closed. PUCAR and the wider collective read the draft closely and put our views on the record. What we and others made of it is collected below.</p>\n' +
+'    <p>The Court&rsquo;s public feedback window has now closed. The PUCAR Centre and the wider collective read the draft closely and put our views on the record. What we and others made of it is collected below.</p>\n' +
 "  </article>\n" +
 '  <div class="cta-row">\n' +
 '    <a class="btn btn-outline" href="https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/06/2026060342.pdf" target="_blank" rel="noopener">Read the Court&rsquo;s notice</a>\n' +
 "  </div>\n" +
-'  <p class="sc-hero-caption">From PUCAR&rsquo;s stakeholder consultation on the draft regulations.</p>\n' +
+'  <p class="sc-hero-caption">From the PUCAR Centre&rsquo;s stakeholder consultation on the draft regulations.</p>\n' +
 '  </div>\n' +
 "</main>\n" +
 scSubmissionHtml() + "\n" +
 '<script src="/js/sc-comments.js"></script>\n<script src="/js/view-toggle.js"></script>\n<main hidden>';
   return pageShell({
-    title: "Our comments on the SC’s AI policy | PUCAR",
-    desc: "PUCAR’s comments on the Supreme Court of India’s draft Regulations for Use of AI in Courts, 2026. The public feedback window has closed; read what we and others made of it.",
+    title: "Our comments on the SC’s AI policy | PUCAR Centre",
+    desc: "The PUCAR Centre’s comments on the Supreme Court of India’s draft Regulations for Use of AI in Courts, 2026. The public feedback window has closed; read what we and others made of it.",
     url: "/sc-ai-policy/",
-    backHref: "/", backLabel: "← pucar.org", main: main, mainClass: "sc-hero"
+    backHref: "/", backLabel: "← Home", main: main, mainClass: "sc-hero"
   }).replace("<main hidden>\n</main>", ""); // close the shell's main early; sections above are full-bleed
 }
 
@@ -2057,7 +2387,7 @@ function modelRulesPage() {
   }).join("\n");
 
   const main =
-'  <p class="beat-eyebrow">PUCAR // 24x7 ON Courts</p>\n' +
+'  <p class="beat-eyebrow">PUCAR Centre // 24x7 ON Courts</p>\n' +
 '  <h1 class="job-title">Model Rules for 24x7 ON Courts.</h1>\n' +
 '  <article class="job-body prose no-cap">\n' +
 "    <p>A court that is open around the clock, digital by default and built around the people who use it needs rules written for it. These draft Criminal Rules of Practice are a model that any State&rsquo;s High Court could adopt to run a 24x7 ON Court, made under Article 227 of the Constitution and Section 523 of the Bharatiya Nagarik Suraksha Sanhita, 2023.</p>\n" +
@@ -2127,7 +2457,7 @@ partsHtml + "\n" +
 '<script src="/js/model-rules.js"></script>\n<main hidden>';
 
   return pageShell({
-    title: "Model Rules for 24x7 ON Courts | PUCAR",
+    title: "Model Rules for 24x7 ON Courts | PUCAR Centre",
     desc: "Draft Criminal Rules of Practice for 24x7 ON Courts: a model rule set any State's High Court could adopt, open for public inputs. Read what changes, the principles behind it, and all " + ruleCount + " rules.",
     url: "/model-rules/",
     jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Model Rules for 24x7 ON Courts",
@@ -2194,6 +2524,10 @@ fs.mkdirSync(path.join(ROOT, "dristi"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "dristi", "index.html"), dristiPage());
 fs.mkdirSync(path.join(ROOT, "approach"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "approach", "index.html"), approachPage());
+fs.mkdirSync(path.join(ROOT, "expertise"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "expertise", "index.html"), expertisePage());
+fs.mkdirSync(path.join(ROOT, "for-courts"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "for-courts", "index.html"), forCourtsPage());
 fs.mkdirSync(path.join(ROOT, "model-rules"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "model-rules", "index.html"), modelRulesPage());
 fs.mkdirSync(path.join(ROOT, "careers"), { recursive: true });
@@ -2222,14 +2556,14 @@ const indexPath = path.join(ROOT, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");
 const START = "<!-- COLLAB:START -->", END = "<!-- COLLAB:END -->";
 const s = html.indexOf(START), e = html.indexOf(END);
-if (s === -1 || e === -1) {
-  console.error("COLLAB markers not found in index.html — cards not injected.");
-  process.exit(1);
+/* Dec 2026: the "Walk with us" board left the homepage (copy doc), so the
+   markers are optional; cards are injected only if they come back */
+if (s !== -1 && e !== -1) {
+  html = html.slice(0, s + START.length) + "\n" +
+    (boardJobs.length ? boardJobs.map(card).join("\n")
+      : '<p class="collab-empty">Nothing open right now. Check back soon, or write to us anyway at collaborate@pucar.org.</p>') +
+    "\n" + html.slice(e);
 }
-html = html.slice(0, s + START.length) + "\n" +
-  (boardJobs.length ? boardJobs.map(card).join("\n")
-    : '<p class="collab-empty">Nothing open right now. Check back soon, or write to us anyway at collaborate@pucar.org.</p>') +
-  "\n" + html.slice(e);
 
 /* mirror the /resources/ blog section on the homepage (below the map),
    from the same blog.json so the two stay in sync */
@@ -2238,13 +2572,33 @@ const bs = html.indexOf(BSTART), be = html.indexOf(BEND);
 if (bs === -1 || be === -1) {
   console.error("BLOG markers not found in index.html — blog mirror not injected.");
 } else {
-  html = html.slice(0, bs + BSTART.length) + "\n" + blogSection() + html.slice(be);
+  html = html.slice(0, bs + BSTART.length) + "\n" + blogSection("thinking") + html.slice(be);
+}
+
+/* homepage EXPERTISE teaser, from the same EXPERTISE list as /expertise/ */
+const XSTART = "<!-- EXPERTISE:START -->", XEND = "<!-- EXPERTISE:END -->";
+const xs = html.indexOf(XSTART), xe = html.indexOf(XEND);
+if (xs === -1 || xe === -1) {
+  console.error("EXPERTISE markers not found in index.html, expertise teaser not injected.");
+} else {
+  html = html.slice(0, xs + XSTART.length) + "\n" + expertiseSection() + "  " + html.slice(xe);
+}
+
+/* homepage WHO WE ARE: copy, partner marks and the team strip */
+const WSTART = "<!-- WHO:START -->", WEND = "<!-- WHO:END -->";
+const ws = html.indexOf(WSTART), we = html.indexOf(WEND);
+if (ws === -1 || we === -1) {
+  console.error("WHO markers not found in index.html, who-we-are section not injected.");
+} else {
+  html = html.slice(0, ws + WSTART.length) + "\n" + whoSection() + "  " + html.slice(we);
 }
 
 fs.writeFileSync(indexPath, bust(html));
 
 /* sitemap */
-const urls = [SITE + "/", SITE + "/litigant-journey/", SITE + "/sc-ai-policy/", SITE + "/model-rules/", SITE + "/contributors/", SITE + "/about/", SITE + "/dristi/", SITE + "/approach/", SITE + "/cheque-journey/", SITE + "/careers/", SITE + "/resources/"]
+/* /litigant-journey/ and /cheque-journey/ are HIDDEN for now (Dec 2026,
+   PUCAR Centre rebrand): out of the nav, footer and sitemap, noindex. */
+const urls = [SITE + "/", SITE + "/expertise/", SITE + "/for-courts/", SITE + "/about/", SITE + "/sc-ai-policy/", SITE + "/model-rules/", SITE + "/contributors/", SITE + "/dristi/", SITE + "/approach/", SITE + "/careers/", SITE + "/resources/"]
   .concat(jobs.map(function (j) { return SITE + j.url; }))
   .concat(careerRoles.map(function (r) { return SITE + r.url; }))
   .concat(contributors.map(function (c) { return SITE + c.url; }));

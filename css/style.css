@@ -344,6 +344,78 @@ body:has(.pin[data-beat="9"]) .site-header .logo-dark{ opacity:1; }
    above, which only decides whether the light *or* dark colourway shows. */
 .site-header .logo img.logo-light-short,
 .site-header .logo img.logo-dark-short{ display:none; } /* needs the `img` to out-specify ".logo img{display:block}" above */
+
+/* ---- PUCAR Centre wordmark (STAND-IN, Dec 2026, until the real logo) ----
+   Live type, not an image: the real PUCAR caps (assets/pucar-mark.png, used
+   as a CSS mask so the colour is just a custom property), set against
+   "Centre" in Fraunces italic with its soft/wonky axes on, and a tracked
+   small-caps "at IIT Kanpur" tucked beneath. Everything scales from the
+   wordmark's font-size. Colour flips for dark sections via --wm-* below. */
+.wordmark{
+  --wm-mark: var(--green);
+  --wm-ink: var(--forest);
+  --wm-sub: #5F6E7C;
+  display:inline-grid;
+  grid-template-columns:auto auto;
+  align-items:end;
+  width:max-content;
+  font-size:31px;
+  line-height:1;
+  white-space:nowrap;
+}
+.wm-pucar{
+  display:block;
+  height:.74em;                       /* PUCAR cap height */
+  width:calc(.74em * 351 / 76);       /* mask aspect ratio */
+  background-color:var(--wm-mark);
+  -webkit-mask:url(/assets/pucar-mark.png) no-repeat 0 0 / 100% 100%;
+          mask:url(/assets/pucar-mark.png) no-repeat 0 0 / 100% 100%;
+  transition:background-color .6s ease;
+}
+.wm-center{
+  display:block;
+  margin-left:.13em;
+  margin-bottom:-.035em;              /* sit the italic on PUCAR's baseline */
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:520;
+  font-size:1.2em;
+  line-height:.74;
+  letter-spacing:-.025em;
+  font-variation-settings:"opsz" 144, "SOFT" 100, "WONK" 1;
+  color:var(--wm-ink);
+  transition:color .6s ease;
+}
+.wm-place{
+  grid-column:1 / -1;
+  justify-self:end;                   /* hangs under "Centre", closing the block */
+  display:block;
+  margin-top:.36em;
+  margin-right:-.3em;                 /* cancel the trailing letter-space */
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:.3em;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--wm-sub);
+  transition:color .6s ease;
+}
+.wm-place i{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:1.3em;
+  letter-spacing:0;
+  text-transform:none;
+  margin-right:.18em;
+  font-variation-settings:"opsz" 14, "SOFT" 100;
+}
+/* dark backgrounds: story beats 4-9, generated pages over dark bands, footer */
+:is(body:has(.pin:is([data-beat="4"],[data-beat="5"],[data-beat="6"],[data-beat="7"],[data-beat="8"],[data-beat="9"])), body.nav-dark) .site-header .wordmark,
+.site-footer .wordmark{
+  --wm-ink: var(--paper);
+  --wm-sub: rgba(251,248,242,.62);
+}
+.footer-top .footer-wordmark{ font-size:24px; margin-bottom:6px; }
 .site-nav{
   pointer-events:auto;
   display:flex;
@@ -771,7 +843,8 @@ body:has(.pin[data-beat="9"]) .header-cta:hover{
   /* Get in touch lives INSIDE the menu overlay on phones (.mnav-cta);
      no room for it beside the burger */
   .header-cta{ display:none !important; }
-  .site-header .logo img{ display:none; }
+  .site-header .logo img,
+  .site-header .logo .wordmark{ display:none; }
   /* the green P works on the cream hero AND the dark half: no light/dark
      swap needed, unlike the wordmarks */
   .site-header .logo img.logo-p{
@@ -3193,6 +3266,8 @@ body.scroll-locked{ overflow:hidden; }
   color:var(--ink-soft);
   max-width:66ch;
 }
+.about-what-cta{ margin-top:22px; border-color:rgba(36,30,26,.32); color:var(--ink); }
+.about-what-cta:hover{ background:rgba(36,30,26,.06); }
 
 /* full-bleed "Why PUCAR?" band: cream<->forest rhythm for the About page */
 .about-why{
@@ -3226,6 +3301,229 @@ body.scroll-locked{ overflow:hidden; }
   color:var(--green);
 }
 .about-lower{ padding-top:clamp(40px,6vw,64px); }
+
+/* ---------------- About: "Our journey" timeline (Oct 2026) ----------------
+   Storified in three acts. The spine is its own free-standing element
+   (a neutral hairline with a green fill that grows on scroll), NOT a
+   one-edge border on any card -- see CLAUDE.md rule 1. Cards lift with a
+   soft shadow; facts are filled pills. js/about-journey.js drives it. */
+.about-journey{
+  padding:clamp(64px,9vw,112px) clamp(20px,5vw,72px) clamp(40px,6vw,72px);
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(48,207,140,.10), transparent 70%),
+    var(--cream);
+}
+.aj-inner{ max-width:880px; margin:0 auto; }
+.about-journey .beat-eyebrow{ color:var(--forest); }
+.aj-title{
+  margin:12px 0 14px;
+  font-size:clamp(2rem,4.6vw,3.1rem);
+  line-height:1.08;
+  color:var(--ink);
+  max-width:18ch;
+}
+.aj-sub{
+  font-size:clamp(1.02rem,1.5vw,1.14rem);
+  line-height:1.7;
+  color:var(--ink-soft);
+  max-width:60ch;
+}
+.aj-track{
+  --aj-when:132px;
+  --aj-node:44px;
+  position:relative;
+  margin-top:clamp(40px,6vw,64px);
+}
+.aj-spine{
+  position:absolute;
+  top:8px; bottom:28px;
+  left:calc(var(--aj-when) + var(--aj-node) / 2 - 1px);
+  width:2px;
+  border-radius:2px;
+  background:var(--line);
+}
+.aj-spine-fill{
+  display:block;
+  width:100%;
+  height:0;
+  max-height:100%;
+  border-radius:2px;
+  background:linear-gradient(var(--green), #1FA672);
+  transition:height .15s linear;
+}
+.aj-list{ list-style:none; margin:0; padding:0; position:relative; }
+.aj-item,
+.aj-act{
+  display:grid;
+  grid-template-columns:var(--aj-when) var(--aj-node) minmax(0,1fr);
+  align-items:start;
+}
+.aj-item{ margin-bottom:22px; }
+.aj-act{ margin:10px 0 22px; }
+.aj-act:first-child{ margin-top:0; }
+.aj-act-pill{
+  grid-column:3;
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 16px 7px 7px;
+  border-radius:999px;
+  background:var(--forest);
+  color:var(--paper);
+  font-size:.86rem;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.aj-act-pill b{
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--green);
+  color:var(--forest);
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.aj-next{ align-items:center; }
+.aj-next .aj-act-pill{ background:var(--green-soft); color:var(--forest); }
+.aj-next .aj-act-pill b{ background:var(--forest); color:var(--paper); }
+.aj-next .aj-link{ grid-column:3; margin-top:12px; justify-self:start; }
+
+.aj-when{
+  grid-column:1;
+  padding:18px 18px 0 0;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  line-height:1;
+}
+.aj-month{
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.aj-year{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1.6rem,2.8vw,2.1rem);
+  color:var(--ink);
+}
+.aj-node{
+  grid-column:2;
+  justify-self:center;
+  margin-top:22px;
+  width:18px; height:18px;
+  border-radius:50%;
+  background:var(--cream);
+  box-shadow:inset 0 0 0 2px rgba(36,30,26,.22);
+  position:relative;
+  z-index:1;
+  transition:background .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.aj-item.is-past .aj-node{
+  background:var(--green);
+  box-shadow:0 0 0 6px rgba(48,207,140,.18);
+  transform:scale(1.1);
+}
+.aj-card{
+  grid-column:3;
+  padding:20px 24px 22px;
+  border-radius:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(36,30,26,.05);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.aj-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(36,30,26,.09);
+}
+.aj-fact{
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:999px;
+  background:var(--green-soft);
+  color:var(--forest);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:10px;
+}
+.aj-fact.is-big{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  padding:0;
+  background:none;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1.5rem,2.8vw,1.95rem);
+  letter-spacing:0;
+  line-height:1.1;
+  color:#1A9965;
+  margin-bottom:6px;
+}
+.aj-card h3{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.2rem;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+.aj-card p{
+  font-size:.98rem;
+  line-height:1.62;
+  color:var(--ink-soft);
+}
+.aj-link{
+  display:inline-block;
+  margin-top:12px;
+  font-weight:600;
+  font-size:.92rem;
+  color:var(--forest);
+  text-decoration:underline;
+  text-decoration-color:var(--green);
+  text-decoration-thickness:2px;
+  text-underline-offset:4px;
+}
+.aj-link:hover{ color:#1A9965; }
+
+/* scroll reveal (only once JS has opted in, so no-JS sees everything) */
+.aj-animate .aj-item .aj-card,
+.aj-animate .aj-item .aj-when,
+.aj-animate .aj-act .aj-act-pill{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.aj-animate .aj-item .aj-when{ transform:translateX(-10px); }
+.aj-animate .is-in .aj-card,
+.aj-animate .is-in .aj-when,
+.aj-animate .is-in .aj-act-pill{ opacity:1; transform:none; }
+.aj-animate .is-in .aj-card{ transition-delay:.08s; }
+.aj-animate .is-in .aj-card:hover{ transform:translateY(-2px); transition-delay:0s; }
+
+@media (max-width:640px){
+  .aj-track{ --aj-when:0px; --aj-node:30px; }
+  .aj-item, .aj-act{ grid-template-columns:var(--aj-node) minmax(0,1fr); }
+  .aj-act-pill, .aj-next .aj-link{ grid-column:2; }
+  .aj-act-pill{ margin-left:10px; }
+  .aj-next .aj-link{ margin-left:10px; }
+  .aj-when{
+    grid-column:2; grid-row:1;
+    flex-direction:row; align-items:baseline; gap:8px;
+    text-align:left; padding:16px 0 8px 10px;
+  }
+  .aj-month{ margin:0; }
+  .aj-year{ font-size:1.35rem; }
+  .aj-node{ grid-column:1; grid-row:1; margin-top:18px; width:16px; height:16px; }
+  .aj-card{ grid-column:2; grid-row:2; margin-left:10px; padding:18px 18px 20px; }
+  .aj-spine{ left:calc(var(--aj-node) / 2 - 1px); }
+}
 /* the heading-only prose wrapper (no <p> inside, see aboutPage()) still
    gets the h2 rule's margin-top -- give it a touch less bottom margin than
    a real prose block since a card grid follows immediately, not a lede
@@ -6018,8 +6316,31 @@ body.jdm-open{ overflow:hidden; }
 /* careers page with no hero/intro: collapse the empty <main> so the roles
    board sits directly under the header */
 main.job-main.careers-lean{ padding:0; min-height:0; }
-.careers-board-lead{ padding-top:clamp(84px,10vw,120px); }
+.careers-board.careers-board-lead{ padding-top:clamp(84px,10vw,120px); }
 @media (prefers-reduced-motion:reduce){ .jdm-dialog{ animation:none; } }
+
+/* /careers/ on the light page background (Oct 2026: the board used to be the
+   dark .collaborate band). Not a .collaborate, so nav.js keeps the header in
+   its light scheme; these rules repaint the dark-band card styles above. */
+.careers-board{ background:var(--cream); color:var(--ink); padding:clamp(64px,9vw,110px) clamp(20px,5vw,72px); }
+.careers-board .collab-title-main{ color:var(--ink); }
+.careers-board .collab-sub,
+.careers-board .collab-empty{ color:var(--ink-soft); }
+.careers-board .career-group-head h3{ color:var(--ink); }
+.careers-board .career-group-head p{ color:var(--muted); }
+.careers-board .career-card{ background:var(--paper); border-color:var(--line); box-shadow:0 2px 10px rgba(36,30,26,.05); }
+.careers-board .career-card:hover{ background:var(--paper); border-color:rgba(48,207,140,.6); box-shadow:0 16px 36px rgba(36,30,26,.12); }
+.careers-board .cc-title{ color:var(--ink); }
+.careers-board .cc-sum{ color:var(--ink-soft); }
+.careers-board .cc-chip{ color:var(--ink-soft); border-color:rgba(36,30,26,.18); }
+.careers-board .cc-chip-key{ color:#0d6b45; border-color:rgba(48,207,140,.55); background:var(--green-soft); }
+.careers-board .cc-tag{ color:var(--ink-soft); background:rgba(36,30,26,.06); }
+.careers-board .cc-cta{ color:#0d6b45; }
+.careers-board .cc-cta-btn{ color:#08281b; }
+.careers-board .career-card .career-openings.is-closed{ color:var(--ink-soft); background:rgba(36,30,26,.09); box-shadow:inset 0 0 0 1px rgba(36,30,26,.14); }
+.careers-board .career-card-closed .cc-chip-key{ color:var(--ink-soft); border-color:rgba(36,30,26,.18); background:none; }
+.careers-board .career-card-closed .cc-cta{ color:var(--ink-soft); }
+.careers-board .career-card-closed:hover{ background:var(--paper); border-color:rgba(36,30,26,.24); }
 
 /* ================= Careers hiring process (4-step timeline) ================= */
 .hiring{ background:var(--paper); color:var(--ink); padding:clamp(64px,9vw,110px) clamp(20px,5vw,72px); }
@@ -6502,3 +6823,576 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 .mr-inputs .collab-head{ max-width:680px; margin-bottom:0; }
 .job-page .mr-inputs .btn-primary{ background:var(--green); color:var(--ink); }
 .job-page .mr-inputs .btn-primary:hover{ background:#51D79E; }
+
+/* ================= EXPERTISE (Dec 2026, PUCAR Centre) =================
+   Homepage teaser (.expertise, injected from build-jobs.js expertiseSection())
+   and the /expertise/ page (.ex-area blocks). Cards lift with a soft shadow
+   and a uniform hairline border; numbers are filled badges (bright green on
+   forest, so the green-on-dark rule holds). NO one-edge accent borders. */
+.expertise{
+  background:var(--paper);
+  padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px);
+}
+.expertise-inner{ max-width:1180px; margin:0 auto; }
+.expertise-head{ max-width:780px; margin-bottom:clamp(30px,5vh,50px); }
+.expertise-head .beat-eyebrow{ color:var(--forest); }
+.expertise-title{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.9rem,4vw,3rem);
+  line-height:1.1;
+  letter-spacing:-.01em;
+  margin:12px 0 16px;
+  color:var(--ink);
+}
+.expertise-title em{
+  font-style:italic;
+  font-variation-settings:"SOFT" 100, "WONK" 1;
+  color:var(--forest);
+}
+.expertise-lead{ margin:0; font-size:1.1rem; line-height:1.6; color:var(--ink-soft); }
+.ex-grid{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  /* five cards: 3 + 2 on mid widths (6-col track), one row of 5 when wide,
+     one column on phones, so a lone card never dangles on its own row */
+  grid-template-columns:repeat(6,1fr);
+  gap:16px;
+}
+.ex-grid > li{ grid-column:span 2; }
+.ex-grid > li:nth-child(n+4){ grid-column:span 3; }
+@media (min-width: 1180px){
+  .ex-grid{ grid-template-columns:repeat(5,1fr); }
+  .ex-grid > li,
+  .ex-grid > li:nth-child(n+4){ grid-column:auto; }
+}
+@media (max-width: 700px){
+  .ex-grid{ grid-template-columns:1fr; }
+  .ex-grid > li,
+  .ex-grid > li:nth-child(n+4){ grid-column:auto; }
+}
+.ex-card-title .nw,
+.ex-area-title .nw{ white-space:nowrap; }
+.ex-card{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:22px 20px 20px;
+  border-radius:18px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  color:inherit;
+  text-decoration:none;
+  transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.ex-card:hover,
+.ex-card:focus-visible{
+  transform:translateY(-4px);
+  background:#fff;
+  box-shadow:0 16px 34px rgba(36,30,26,.10);
+}
+.ex-card-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.ex-num{
+  display:inline-grid;
+  place-items:center;
+  min-width:36px;
+  height:26px;
+  padding:0 10px;
+  border-radius:999px;
+  background:var(--forest);
+  color:var(--green);
+  font-weight:700;
+  font-size:.78rem;
+  letter-spacing:.06em;
+}
+.ex-icon{
+  display:inline-grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:var(--green-soft);
+  color:var(--forest);
+}
+.ex-card-title{
+  margin-top:6px;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:1.28rem;
+  line-height:1.15;
+  color:var(--ink);
+}
+.ex-card-body{ font-size:.98rem; line-height:1.55; color:var(--ink-soft); }
+.ex-card-more{ margin-top:auto; padding-top:6px; font-weight:600; font-size:.92rem; color:var(--forest); }
+.ex-card-more span{ display:inline-block; transition:transform .2s ease; }
+.ex-card:hover .ex-card-more span{ transform:translateX(4px); }
+.expertise-cta{ margin-top:34px; }
+.expertise-cta .btn-primary{ background:var(--forest); color:var(--paper); }
+.expertise-cta .btn-primary:hover{ background:#1C3540; }
+
+/* /expertise/ page */
+.ex-intro{ margin-bottom:10px; }
+.ex-areas{
+  max-width:1180px;
+  margin:0 auto;
+  padding:8px clamp(20px,5vw,72px) 24px;
+  display:grid;
+  gap:22px;
+}
+.ex-area{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:clamp(24px,4vw,56px);
+  padding:clamp(24px,4vw,44px);
+  border-radius:24px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(36,30,26,.05);
+  scroll-margin-top:110px;
+}
+.ex-area-main .ex-card-top{ justify-content:flex-start; }
+.ex-area-title{
+  margin:18px 0 10px;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  line-height:1.1;
+  color:var(--ink);
+}
+.ex-area-short{
+  margin:0 0 14px;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:1.18rem;
+  line-height:1.45;
+  font-variation-settings:"SOFT" 100;
+  color:var(--forest);
+}
+.ex-area-body{ margin:0; font-size:1.03rem; line-height:1.72; color:var(--ink-soft); }
+.ex-side-label{
+  margin:0 0 12px;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.ex-does{ list-style:none; margin:0 0 24px; padding:0; display:grid; gap:11px; }
+.ex-does li{ position:relative; padding-left:24px; line-height:1.5; color:var(--ink); }
+.ex-does li::before{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:.55em;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--forest);
+  box-shadow:0 0 0 3px var(--green-soft);
+}
+.ex-proof{ padding:18px 20px; border-radius:16px; background:var(--green-soft); }
+.ex-proof .ex-side-label{ color:var(--forest); }
+.ex-proof p{ margin:0; line-height:1.55; color:var(--ink); }
+@media (max-width: 860px){
+  .ex-area{ grid-template-columns:1fr; }
+}
+
+/* ================= PUCAR CENTRE HOMEPAGE (Dec 2026 copy doc) =================
+   Hero proof board, Why now, The future we imagine, How we think, three
+   expertise fronts, How we partner, Who we are, closing CTAs, footer hosts,
+   /about/ facts and /for-courts/. Hard rules (CLAUDE.md): no one-edge
+   coloured accent borders (filled badges, soft fills, uniform hairlines
+   and shadows only) and no em dashes in copy. */
+
+/* shared section heading */
+.section-head{ max-width:780px; margin-bottom:clamp(28px,5vh,48px); }
+.section-title{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.9rem,4vw,3rem);
+  line-height:1.1;
+  letter-spacing:-.01em;
+  margin:12px 0 14px;
+  color:var(--ink);
+}
+.section-title em,
+.intro-tagline em{
+  font-style:italic;
+  font-variation-settings:"SOFT" 100, "WONK" 1;
+  color:var(--forest);
+}
+
+/* hero: copy left, proof board right */
+.intro-tagline{ font-size:clamp(2.2rem,5vw,3.8rem); line-height:1.06; letter-spacing:-.015em; }
+.proof-board{
+  background:var(--forest);
+  color:var(--paper);
+  border-radius:22px;
+  padding:clamp(22px,2.8vw,36px);
+  box-shadow:0 26px 60px rgba(17,31,38,.3);
+}
+.proof-eyebrow{
+  display:flex; align-items:center; gap:10px;
+  margin:0 0 10px;
+  font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--green);
+}
+.proof-title{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.4rem,2.3vw,1.9rem);
+  line-height:1.12;
+  margin:0 0 18px;
+  color:var(--paper);
+}
+.proof-table{ width:100%; border-collapse:collapse; }
+.proof-table thead th{
+  padding:0 0 10px;
+  font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(251,248,242,.55);
+  text-align:right;
+}
+.proof-table thead th:first-child{ text-align:left; }
+.proof-table tbody tr + tr > *{ box-shadow:inset 0 1px 0 rgba(251,248,242,.12); } /* row rule spans every cell, not a one-edge accent */
+.proof-table tbody th,
+.proof-table td{ padding:14px 0; vertical-align:middle; }
+.proof-table tbody th{ text-align:left; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); padding-right:12px; }
+.proof-kind{ display:block; margin-bottom:3px; font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(251,248,242,.55); }
+.proof-before{ text-align:right; white-space:nowrap; font-size:1rem; color:rgba(251,248,242,.6); text-decoration:line-through; text-decoration-color:rgba(218,110,170,.8); text-decoration-thickness:2px; padding-left:10px; }
+.proof-now{ text-align:right; white-space:nowrap; padding-left:16px; font-family:var(--font-display); font-weight:600; font-size:clamp(1.4rem,2.2vw,1.85rem); color:var(--green); }
+.proof-caption{ margin:14px 0 0; font-size:.86rem; line-height:1.5; color:rgba(251,248,242,.68); }
+@media (max-width:900px){
+  .intro-hero-inner{ grid-template-columns:1fr; }
+}
+
+/* why now: three stacked lines on forest */
+.why-now{
+  background:var(--forest);
+  color:var(--paper);
+  padding:clamp(72px,12vh,140px) clamp(20px,5vw,72px);
+}
+.why-now-inner{ max-width:1000px; margin:0 auto; }
+.why-now .beat-eyebrow{ color:var(--green); }
+.why-now-lines{
+  margin:0;
+  display:grid;
+  gap:.5em;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.6rem,3.6vw,2.8rem);
+  line-height:1.15;
+  color:rgba(251,248,242,.62);
+}
+.why-now-lines span{ display:block; }
+.why-now-turn{ color:var(--paper); }
+.why-now-turn em{ font-style:italic; font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--green); }
+
+/* the future we imagine */
+.future{ background:var(--cream); padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px); }
+.future-inner{ max-width:1180px; margin:0 auto; }
+.future-grid{
+  list-style:none; margin:0; padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+@media (max-width:960px){ .future-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:600px){ .future-grid{ grid-template-columns:1fr; } }
+.future-card{
+  display:flex; flex-direction:column; gap:22px;
+  padding:26px 24px 28px;
+  border-radius:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.future-card:hover{ transform:translateY(-4px); box-shadow:0 16px 34px rgba(36,30,26,.10); }
+.future-visual{
+  display:grid; place-items:center;
+  width:84px; height:84px;
+  border-radius:24px;
+  background:var(--green-soft);
+  color:var(--forest);
+}
+.future-card:nth-child(even) .future-visual{ background:var(--pink-soft); }
+.future-idea{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.25rem,1.9vw,1.5rem);
+  line-height:1.2;
+  color:var(--ink);
+}
+
+/* how we think */
+.how-think{ background:var(--paper); padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px); }
+.how-think-inner{ max-width:1180px; margin:0 auto; }
+.think-grid{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+}
+@media (max-width:760px){ .think-grid{ grid-template-columns:1fr; } }
+.think-card{
+  padding:26px 26px 24px;
+  border-radius:20px;
+  background:var(--cream);
+  border:1px solid var(--line);
+}
+.think-card h3{
+  margin:16px 0 8px;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.3rem,2vw,1.6rem);
+  line-height:1.15;
+  color:var(--ink);
+}
+.think-card p{ margin:0; font-size:1.02rem; line-height:1.55; color:var(--ink-soft); }
+
+/* expertise: three fronts (overrides the old five-card track) */
+.expertise{ background:var(--cream); }
+.ex-grid{ grid-template-columns:repeat(3,1fr); }
+.ex-grid > li,
+.ex-grid > li:nth-child(n+4){ grid-column:auto; }
+@media (min-width:1180px){ .ex-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:860px){ .ex-grid{ grid-template-columns:1fr; } }
+.expertise .ex-card{ background:var(--paper); }
+.ex-card-title{ font-size:1.6rem; }
+.ex-card-tag{
+  margin-top:-6px;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:1.02rem;
+  line-height:1.35;
+  font-variation-settings:"SOFT" 100;
+  color:var(--forest);
+}
+
+/* how we partner */
+.partner{ background:var(--paper); padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px); }
+.partner-inner{
+  max-width:1180px; margin:0 auto;
+  display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(28px,5vw,72px); align-items:start;
+}
+@media (max-width:860px){ .partner-inner{ grid-template-columns:1fr; } }
+.partner-head .cta-row .btn-primary,
+.fc-invite .btn-primary,
+.closing-card--courts .btn-primary{ background:var(--forest); color:var(--paper); }
+.partner-head .cta-row .btn-primary:hover,
+.fc-invite .btn-primary:hover{ background:#1C3540; }
+.partner-steps{ list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+.partner-step{
+  display:flex; align-items:flex-start; gap:18px;
+  padding:22px 24px;
+  border-radius:18px;
+  background:var(--cream);
+  border:1px solid var(--line);
+}
+.partner-step .ex-num{ flex:none; margin-top:2px; }
+.partner-step p{ margin:0; font-size:1.12rem; line-height:1.5; color:var(--ink-soft); }
+.partner-step strong{ font-family:var(--font-display); font-weight:600; font-size:1.25rem; color:var(--ink); }
+.partner-lead{ margin:6px 0 18px; font-size:1.1rem; line-height:1.6; color:var(--ink-soft); max-width:62ch; }
+.job-main .partner-steps{ margin-bottom:28px; }
+
+/* who we are */
+.who{ background:var(--cream); padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px); }
+.who-inner{
+  max-width:1180px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,80px); align-items:start;
+}
+@media (max-width:900px){ .who-inner{ grid-template-columns:1fr; } }
+.who-copy > p:not(.beat-eyebrow){ margin:0 0 24px; font-size:1.08rem; line-height:1.65; color:var(--ink-soft); }
+.who-logos{ display:flex; align-items:center; flex-wrap:wrap; gap:18px 28px; margin:0 0 26px; }
+.who-agami img{ display:block; height:34px; width:auto; }
+.who-team{
+  padding:26px;
+  border-radius:22px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(36,30,26,.05);
+}
+.who-people{
+  list-style:none; margin:0 0 20px; padding:0;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:18px 12px;
+}
+@media (max-width:480px){ .who-people{ grid-template-columns:repeat(2,1fr); } }
+.who-person{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; }
+.who-person img{
+  width:72px; height:72px; border-radius:50%; object-fit:cover;
+  margin-bottom:8px;
+  box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--line);
+}
+.who-name{ font-weight:600; font-size:.9rem; line-height:1.25; color:var(--ink); }
+.who-role{ font-size:.8rem; line-height:1.3; color:var(--ink-soft); }
+
+/* IIT Kanpur text mark: stand-in until the official logo file arrives */
+.iitk-mark{ display:inline-flex; align-items:center; gap:10px; color:var(--ink); }
+.iitk-mark-seal{
+  display:grid; place-items:center;
+  width:40px; height:40px; border-radius:50%;
+  background:var(--forest); color:var(--paper);
+  font-family:var(--font-display); font-weight:600; font-size:.78rem; letter-spacing:.04em;
+}
+.iitk-mark-name{ font-family:var(--font-display); font-weight:600; font-size:1.12rem; letter-spacing:.01em; }
+
+/* closing calls to action */
+.closing{ background:var(--paper); padding:clamp(56px,9vh,110px) clamp(20px,5vw,72px); }
+.closing-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr; gap:16px; }
+@media (max-width:860px){ .closing-inner{ grid-template-columns:1fr; } }
+.closing-card{
+  padding:clamp(28px,4vw,48px);
+  border-radius:24px;
+  background:var(--cream);
+  border:1px solid var(--line);
+}
+.closing-card .btn-ghost{ border-color:rgba(36,30,26,.32); color:var(--ink); }
+.closing-card .btn-ghost:hover{ background:rgba(36,30,26,.06); }
+.closing-card--courts{ background:var(--forest); border-color:var(--forest); color:var(--paper); }
+.closing-card--courts .beat-eyebrow{ color:var(--green); }
+.closing-card--courts .closing-title{ color:var(--paper); }
+.closing-card--courts .closing-body{ color:rgba(251,248,242,.72); }
+.closing-card--courts .btn-primary{ background:var(--green); color:var(--ink); }
+.closing-card--courts .btn-primary:hover{ background:#51D79E; }
+.closing-card--courts .btn-ghost{ border-color:rgba(251,248,242,.4); color:var(--paper); }
+.closing-card--courts .btn-ghost:hover{ background:rgba(251,248,242,.12); }
+.closing-title{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.6rem,3vw,2.3rem);
+  line-height:1.1;
+  margin:8px 0 10px;
+  color:var(--ink);
+}
+.closing-body{ margin:0; font-size:1.05rem; line-height:1.55; color:var(--ink-soft); }
+
+/* footer: full-name lockup and host marks */
+.footer-top .wordmark--full{ font-size:30px; }
+.wordmark--full .wm-place{
+  justify-self:start;
+  margin:.42em 0 0;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:400;
+  font-size:.5em;
+  letter-spacing:0;
+  text-transform:none;
+  font-variation-settings:"opsz" 14, "SOFT" 100;
+}
+.footer-hosts{
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px;
+  margin-top:18px;
+}
+.footer-host-label{ font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(251,248,242,.5); }
+.footer-hosts .iitk-mark{ color:var(--paper); }
+.footer-hosts .iitk-mark-seal{ background:var(--green); color:var(--forest); width:32px; height:32px; font-size:.66rem; }
+.footer-hosts .iitk-mark-name{ font-size:.98rem; }
+.footer-host-agami img{ display:block; height:24px; width:auto; filter:brightness(0) invert(1); opacity:.85; }
+@media (min-width:1100px){ .footer-map{ grid-template-columns:repeat(3, minmax(130px,1fr)); } }
+
+/* /expertise/: sub-areas listed as small titled blocks */
+.ex-area-main .ex-proof{ margin-top:22px; }
+.ex-items{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.ex-items li{ padding:16px 18px; border-radius:14px; background:var(--cream); border:1px solid var(--line); }
+.ex-items h3{ margin:0 0 4px; font-family:var(--font-display); font-weight:600; font-size:1.12rem; color:var(--ink); }
+.ex-items p{ margin:0; line-height:1.55; color:var(--ink-soft); }
+
+/* /about/: five "what we do" cards and governance / partners / people */
+.about-steps--five{ grid-template-columns:repeat(6,1fr); } /* 3 over 2, no dangling card */
+.about-steps--five > .about-step{ grid-column:span 2; }
+.about-steps--five > .about-step:nth-child(n+4){ grid-column:span 3; }
+@media (max-width:700px){
+  .about-steps--five{ grid-template-columns:1fr; }
+  .about-steps--five > .about-step,
+  .about-steps--five > .about-step:nth-child(n+4){ grid-column:auto; }
+}
+.about-facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 48px; }
+@media (max-width:860px){ .about-facts{ grid-template-columns:1fr; } }
+.about-fact{ padding:24px 22px; border-radius:18px; background:var(--green-soft); scroll-margin-top:110px; }
+.about-fact h3{ margin:0 0 8px; font-family:var(--font-display); font-weight:600; font-size:1.15rem; color:var(--ink); }
+.about-fact p{ margin:0; font-size:.96rem; line-height:1.6; color:var(--ink); }
+
+/* /for-courts/ */
+.fc-block{ margin-bottom:40px; scroll-margin-top:110px; }
+.fc-owns{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px; }
+@media (max-width:700px){ .fc-owns{ grid-template-columns:1fr; } }
+.fc-own{ padding:22px; border-radius:16px; background:var(--paper); border:1px solid var(--line); }
+.fc-own h3{ margin:0 0 6px; font-family:var(--font-display); font-weight:600; font-size:1.15rem; color:var(--ink); }
+.fc-own p{ margin:0; line-height:1.55; color:var(--ink-soft); }
+.fc-pair{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+@media (max-width:700px){ .fc-pair{ grid-template-columns:1fr; } }
+.fc-note{ padding:24px; border-radius:18px; background:var(--green-soft); }
+.fc-note .ex-side-label{ color:var(--forest); }
+.fc-note h3{ margin:0 0 8px; font-family:var(--font-display); font-weight:500; font-size:1.5rem; line-height:1.15; color:var(--ink); }
+.fc-note p{ margin:0; line-height:1.6; color:var(--ink); }
+.fc-note a{ color:var(--forest); font-weight:600; }
+.fc-first{ margin:16px 0 0; padding:0; list-style:none; counter-reset:fc; display:grid; gap:12px; }
+.fc-first li{
+  counter-increment:fc;
+  display:flex; gap:16px; align-items:flex-start;
+  padding:16px 18px; border-radius:14px; background:var(--paper); border:1px solid var(--line);
+  line-height:1.55; color:var(--ink);
+}
+.fc-first li::before{
+  content:counter(fc);
+  flex:none;
+  display:grid; place-items:center;
+  width:28px; height:28px; border-radius:50%;
+  background:var(--forest); color:var(--green);
+  font-weight:700; font-size:.85rem;
+}
+.fc-invite{
+  margin:8px 0 56px;
+  padding:clamp(28px,4vw,44px);
+  border-radius:24px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  text-align:center;
+}
+.fc-invite-title{ margin:0; font-family:var(--font-display); font-weight:500; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.15; color:var(--ink); }
+.fc-invite .cta-row{ justify-content:center; }
+.fc-invite .btn-ghost{ border-color:rgba(36,30,26,.32); color:var(--ink); }
+
+/* Dec 2026 nav (six items: About, Our Expertise, The Future We Imagine,
+   Our Work, Thinking, Partner With Us) no longer fits beside the wordmark
+   on tablets/small laptops: from 641px to 1100px the burger menu takes
+   over (same overlay as phones), but the full wordmark stays. */
+@media (min-width:1101px) and (max-width:1260px){
+  .site-nav a{ padding:8px 11px; font-size:.86rem; }
+}
+@media (min-width:641px) and (max-width:1100px){
+  .site-nav{ display:none !important; }
+  .mobile-nav-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 18px;
+    border:1px solid rgba(26,26,26,.07);
+    border-radius:999px;
+    background:rgba(251,248,242,.52);
+    backdrop-filter:blur(16px) saturate(1.6);
+    -webkit-backdrop-filter:blur(16px) saturate(1.6);
+    box-shadow:0 12px 32px rgba(17,31,38,.10), inset 0 1px 0 rgba(255,255,255,.55);
+    color:var(--ink-soft);
+    font:600 .88rem var(--font-body);
+    cursor:pointer;
+  }
+  :is(body:has(.pin:is([data-beat="4"],[data-beat="5"],[data-beat="6"],[data-beat="7"],[data-beat="8"],[data-beat="9"])), body.nav-dark) .mobile-nav-btn{
+    background:rgba(13,26,32,.55);
+    border-color:rgba(251,248,242,.12);
+    color:rgba(251,248,242,.88);
+    box-shadow:0 12px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+}
+/* proof table on phones: measure on its own line, then before -> now */
+@media (max-width:520px){
+  .proof-table thead{ display:none; }
+  .proof-table tbody tr{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; column-gap:14px; padding:12px 0; }
+  .proof-table tbody tr + tr{ box-shadow:inset 0 1px 0 rgba(251,248,242,.12); }
+  .proof-table tbody tr + tr > *{ box-shadow:none; }
+  .proof-table tbody th{ grid-column:1 / -1; padding:0 0 6px; }
+  .proof-table td{ padding:0; }
+  .proof-before{ text-align:left; padding-left:0; }
+  .proof-now{ text-align:left; padding-left:0; }
+}

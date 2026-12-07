@@ -43,7 +43,7 @@
     return e;
   }
   var svg = el("svg", { viewBox: "0 0 " + W + " " + H, class: "reach-svg", role: "img",
-    "aria-label": "Map of India showing where PUCAR's courts are live and coming soon" });
+    "aria-label": "Map of India showing where the courts the PUCAR Centre partners with are live and coming soon" });
 
   // dark gradient for the court dots: rich green core deepening to near-black
   // at the edge (no light-reflective highlight)
