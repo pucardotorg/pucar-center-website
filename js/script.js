@@ -1059,8 +1059,11 @@
 
   var lit = null;
   function move(a) {
-    glider.style.left = a.offsetLeft + "px";
-    glider.style.top = a.offsetTop + "px";
+    // measured from the nav box, not offsetLeft: each .nav-drop is
+    // position:relative (so its submenu sits under its own trigger)
+    var nr = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    glider.style.left = (r.left - nr.left - nav.clientLeft) + "px";
+    glider.style.top = (r.top - nr.top - nav.clientTop) + "px";
     glider.style.width = a.offsetWidth + "px";
     glider.style.height = a.offsetHeight + "px";
     glider.style.opacity = "1";

@@ -548,7 +548,6 @@ body:has(.pin[data-beat="9"]) .site-header .logo-dark{ opacity:1; }
 .site-nav.has-glider > .nav-drop > a:hover{ background:transparent; box-shadow:none; }
 .site-nav.has-glider > a,
 .site-nav.has-glider > .nav-drop > a{ position:relative; z-index:1; }
-.site-nav.has-glider .nav-drop{ position:static; }
 .site-nav.has-glider .nav-drop .nav-menu{ z-index:2; }
 .nav-glider{
   position:absolute;
@@ -644,10 +643,12 @@ body.nav-dark .site-header .logo-dark{ opacity:1; }
   transform:rotate(180deg);
   opacity:1;
 }
+/* each submenu hangs from its own trigger: left edges aligned for the
+   first items, right edges for the last two so they never run off the page */
 .nav-menu{
   position:absolute;
   top:100%;
-  right:0;
+  left:0;
   padding:14px 6px 8px;
   margin-top:8px;
   min-width:300px;
@@ -662,6 +663,7 @@ body.nav-dark .site-header .logo-dark{ opacity:1; }
     background .45s ease, border-color .45s ease, box-shadow .45s ease;
   z-index:60;
 }
+.nav-drop:nth-last-of-type(-n+2) .nav-menu{ left:auto; right:0; }
 /* bridge the 8px gap so the menu doesn't close mid-travel */
 .nav-menu::before{
   content:"";
@@ -7355,10 +7357,10 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   overflow:hidden;
   min-height:100vh;
   min-height:100svh;
-  align-items:flex-end;
+  align-items:center;
   background:var(--forest);
   color:var(--paper);
-  padding:clamp(120px,18vh,180px) clamp(20px,5vw,72px) clamp(56px,10vh,110px);
+  padding:clamp(110px,16vh,150px) clamp(20px,5vw,72px) clamp(72px,12vh,120px);
 }
 .hero-media{
   position:absolute; inset:0; z-index:-1;
@@ -7382,11 +7384,11 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   .hero-scrim{ background:rgba(17,31,38,.8); }
 }
 .hero-v-inner{
-  display:grid; grid-template-columns:minmax(0,1fr) auto;
-  gap:clamp(32px,5vw,80px); align-items:center;
-  max-width:1180px; margin:0 auto;
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(200px,24%,280px);
+  gap:clamp(32px,5vw,72px); align-items:center;
+  width:100%; max-width:1180px; margin:0 auto;
 }
-.hero-copy{ max-width:860px; }
+.hero-copy{ max-width:760px; }
 .hero-kicker{
   display:flex; align-items:center; gap:10px;
   margin:0 0 22px;
@@ -7403,12 +7405,13 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 }
 .hero-rotator{
   display:grid;
-  font-size:clamp(2.3rem,5.6vw,4.6rem);
-  line-height:1.04;
+  font-size:clamp(2.2rem,4.6vw,4.1rem);
+  line-height:1.06;
   letter-spacing:-.015em;
 }
 .hero-idea{
   grid-area:1 / 1;
+  text-wrap:balance;
   font-style:italic;
   font-variation-settings:"SOFT" 100, "WONK" 1;
   color:var(--paper);
@@ -7449,10 +7452,28 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 }
 
 /* ---- hero play button (opens the film modal) ----
-   Green disc with two soft rings pulsing outward; the tooltip shows on
-   hover and keyboard focus. On narrow screens it sits under the buttons
-   with the tooltip text shown as a plain label (no hover on touch). */
-.hero-play-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; }
+   Green disc with a soft breathing glow, ringed by a slowly rotating line
+   of text. The ring stops with the hero's pause button, while the hero is
+   off screen, and for reduced-motion visitors. */
+.hero-play-wrap{
+  --ring:168px;
+  position:relative; justify-self:center;
+  display:grid; place-items:center;
+  width:var(--ring); height:var(--ring);
+}
+.hero-play-ring{
+  position:absolute; inset:0; width:100%; height:100%;
+  overflow:visible; pointer-events:none;
+  animation:heroRingSpin 24s linear infinite;
+}
+.hero-play-ring text{
+  fill:rgba(251,248,242,.82);
+  font-family:var(--font-body, inherit);
+  font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+}
+.hero-v.is-paused .hero-play-ring,
+.hero-v.is-offscreen .hero-play-ring{ animation-play-state:paused; }
+@keyframes heroRingSpin{ to{ transform:rotate(360deg); } }
 .hero-play{
   position:relative;
   display:grid; place-items:center;
@@ -7460,62 +7481,26 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   border:0; border-radius:50%;
   background:var(--green); color:var(--ink);
   cursor:pointer;
-  box-shadow:0 10px 40px rgba(0,0,0,.35), 0 0 0 8px rgba(110,224,170,.14);
-  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, background .2s ease;
+  animation:heroPlayGlow 2.8s ease-in-out infinite;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), background .2s ease;
 }
-.hero-play-icon{ position:relative; z-index:1; margin-left:4px; }
-.hero-play-ring{
-  position:absolute; inset:0; border-radius:50%;
-  border:2px solid rgba(110,224,170,.55);
-  animation:heroPlayPulse 2.6s cubic-bezier(.2,.6,.3,1) infinite;
-  pointer-events:none;
+/* the triangle's centroid sits at the viewBox centre, so no nudge needed */
+.hero-play-icon{ display:block; }
+@keyframes heroPlayGlow{
+  0%,100%{ box-shadow:0 10px 36px rgba(0,0,0,.35), 0 0 0 0 rgba(110,224,170,.38); }
+  50%{ box-shadow:0 10px 36px rgba(0,0,0,.35), 0 0 0 14px rgba(110,224,170,0); }
 }
-.hero-play-ring--2{ animation-delay:1.3s; }
-@keyframes heroPlayPulse{
-  0%{ transform:scale(1); opacity:.9; }
-  100%{ transform:scale(1.9); opacity:0; }
-}
-.hero-play:hover{ transform:scale(1.07); background:#51D79E; box-shadow:0 14px 48px rgba(0,0,0,.4), 0 0 0 12px rgba(110,224,170,.18); }
+.hero-play:hover{ transform:scale(1.06); background:#51D79E; }
 .hero-play:active{ transform:scale(.97); }
 .hero-play:focus-visible{ outline:2px solid var(--paper); outline-offset:6px; }
-.hero-play-tip{
-  position:absolute; bottom:calc(100% + 22px); left:50%;
-  width:max-content; max-width:240px;
-  padding:12px 16px;
-  border:1px solid rgba(251,248,242,.16);
-  border-radius:12px;
-  background:rgba(14,26,22,.82);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  box-shadow:0 12px 32px rgba(0,0,0,.3);
-  color:var(--paper);
-  font-size:.92rem; font-weight:600; line-height:1.4; text-align:center;
-  opacity:0; transform:translate(-50%,6px);
-  transition:opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1);
-  pointer-events:none;
-}
-.hero-play-tip::after{
-  content:""; position:absolute; top:100%; left:50%;
-  width:12px; height:12px; margin:-6px 0 0 -6px;
-  background:inherit; border:inherit; border-top:0; border-left:0;
-  transform:rotate(45deg);
-}
-.hero-play-wrap:hover .hero-play-tip,
-.hero-play:focus-visible + .hero-play-tip{ opacity:1; transform:translate(-50%,0); }
 @media (max-width:900px){
   .hero-v-inner{ grid-template-columns:1fr; }
-  .hero-play-wrap{ flex-direction:row; justify-self:start; gap:18px; margin-top:4px; }
-  .hero-play{ width:64px; height:64px; flex:none; }
-  .hero-play-icon{ width:22px; height:22px; margin-left:3px; }
-  .hero-play-tip{
-    position:static; opacity:1; transform:none;
-    max-width:24ch; padding:0; border:0; background:none; box-shadow:none;
-    -webkit-backdrop-filter:none; backdrop-filter:none;
-    text-align:left; font-size:.95rem;
-  }
-  .hero-play-tip::after{ display:none; }
+  .hero-play-wrap{ --ring:150px; justify-self:start; margin:4px 0 0 -6px; }
+  .hero-play{ width:84px; height:84px; }
+  .hero-play-icon{ width:26px; height:26px; }
 }
 @media (prefers-reduced-motion: reduce){
-  .hero-play-ring{ animation:none; opacity:0; }
+  .hero-play-ring, .hero-play{ animation:none; }
 }
 
 /* ---- film modal ---- */
