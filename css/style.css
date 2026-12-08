@@ -7108,29 +7108,60 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   .why-now.js-draw .wn-art *{ transition:none !important; }
 }
 
-/* how we think */
+/* our approach: four from -> to shifts */
 .how-think{ background:var(--paper); padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px); }
 .how-think-inner{ max-width:1180px; margin:0 auto; }
-.think-grid{
+.shift-grid{
   list-style:none; margin:0; padding:0;
-  display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;
 }
-@media (max-width:760px){ .think-grid{ grid-template-columns:1fr; } }
-.think-card{
-  padding:26px 26px 24px;
+@media (max-width:1060px){ .shift-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px){ .shift-grid{ grid-template-columns:1fr; } }
+.shift{
+  display:flex; flex-direction:column;
+  padding:24px 24px 26px;
   border-radius:20px;
   background:var(--cream);
   border:1px solid var(--line);
 }
-.think-card h3{
-  margin:16px 0 8px;
-  font-family:var(--font-display);
-  font-weight:500;
-  font-size:clamp(1.3rem,2vw,1.6rem);
-  line-height:1.15;
+.shift-num{
+  font-size:.74rem; font-weight:700; letter-spacing:.14em;
+  color:var(--ink-soft); opacity:.6;
+  margin-bottom:clamp(28px,4vh,44px);
+}
+.shift-from{
+  margin:0 0 4px;
+  font-family:var(--font-display); font-weight:500;
+  font-size:clamp(1.15rem,1.6vw,1.35rem); line-height:1.2;
+  color:rgba(36,30,26,.42);
+}
+.shift-from s{ position:relative; text-decoration:none; }
+.shift-from s::after{
+  content:""; position:absolute; left:-3px; right:-3px; top:54%;
+  height:2px; border-radius:2px; background:var(--pink);
+  transform-origin:left center;
+}
+.shift-to{
+  margin:0 0 16px;
+  font-family:var(--font-display); font-weight:500; font-style:italic;
+  font-variation-settings:"SOFT" 100, "WONK" 1;
+  font-size:clamp(1.7rem,2.5vw,2.15rem); line-height:1.08;
   color:var(--ink);
 }
-.think-card p{ margin:0; font-size:1.02rem; line-height:1.55; color:var(--ink-soft); }
+.shift-body{ margin:auto 0 0; font-size:.98rem; line-height:1.55; color:var(--ink-soft); }
+
+/* reveal: the strike draws across, then the new phrase settles in
+   (js/why-now.js adds .js-draw / .is-in) */
+.how-think.js-draw .shift-from s::after{ transform:scaleX(0); }
+.how-think.js-draw .shift-to{ opacity:0; transform:translateY(8px); }
+.how-think.js-draw.is-in .shift-from s::after{ transform:scaleX(1); transition:transform .55s cubic-bezier(.4,0,.2,1); }
+.how-think.js-draw.is-in .shift-to{ opacity:1; transform:none; transition:opacity .5s ease .45s, transform .6s cubic-bezier(.2,.7,.2,1) .45s; }
+.how-think.js-draw.is-in .shift:nth-child(2) .shift-from s::after{ transition-delay:.15s; }
+.how-think.js-draw.is-in .shift:nth-child(2) .shift-to{ transition-delay:.6s; }
+.how-think.js-draw.is-in .shift:nth-child(3) .shift-from s::after{ transition-delay:.3s; }
+.how-think.js-draw.is-in .shift:nth-child(3) .shift-to{ transition-delay:.75s; }
+.how-think.js-draw.is-in .shift:nth-child(4) .shift-from s::after{ transition-delay:.45s; }
+.how-think.js-draw.is-in .shift:nth-child(4) .shift-to{ transition-delay:.9s; }
 
 /* expertise: three fronts (overrides the old five-card track) */
 .expertise{ background:var(--cream); }
