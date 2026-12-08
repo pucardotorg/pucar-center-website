@@ -679,11 +679,6 @@ function aboutPage() {
   const main =
 '  <p class="beat-eyebrow">Who we are</p>\n' +
 '  <h1 class="job-title">PUCAR – Centre for Digital Innovation in Justice</h1>\n' +
-'  <div class="about-stats">\n' +
-'    <div class="about-stat"><span class="about-stat-num">2023</span><span class="about-stat-label">PUCAR founded</span></div>\n' +
-'    <div class="about-stat"><span class="about-stat-num">3</span><span class="about-stat-label">High Courts we partner with</span></div>\n' +
-'    <div class="about-stat"><span class="about-stat-num">2027</span><span class="about-stat-label">Centre set up at IIT Kanpur</span></div>\n' +
-'  </div>\n' +
 '  <div class="about-what" id="mission">\n' +
 '    <p class="beat-eyebrow">Our mission</p>\n' +
 '    <p class="about-what-statement">To transform the dispute resolution experience of every person in India, so that justice is <em>swift, predictable, seamless and accessible</em> for all.</p>\n' +

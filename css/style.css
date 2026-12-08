@@ -7744,3 +7744,7 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   .xv-circle, .xv-label{ transition:none; }
   .expertise--venn .xv-circle.is-on{ transform:none; }
 }
+
+/* About: the stats band under the title was removed (Dec 2026), so give
+   the mission block its own breathing room below the h1 */
+.job-title + .about-what{ margin-top:clamp(32px,6vh,56px); }
