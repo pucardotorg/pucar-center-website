@@ -79,5 +79,13 @@
     "photo": "/assets/team/pooja-hp.jpg",
     "linkedin": "https://www.linkedin.com/in/pooja-h-p-9b6854210",
     "bio": "Pooja HP is a software engineer working with AI technologies. Currently at the PUCAR Centre, she works on building technology for the justice ecosystem in India. Previously, she worked at Reckonsys, contributing to AI-powered products at different stages of development, from early prototypes to production systems, with a focus on backend engineering."
+  },
+  {
+    "slug": "nishika-yadav",
+    "name": "Nishika Yadav",
+    "role": "Software Engineer",
+    "photo": "/assets/team/nishika-yadav.jpg",
+    "linkedin": "https://www.linkedin.com/in/nishika-yadav-9b15111b9/",
+    "bio": "Nishika is a Software Engineer at the PUCAR Centre, building the technology behind how people access and move through the justice system. She has long been drawn to legal tech. Before PUCAR, she worked at Project Tech4Dev, building open-source products that NGOs use across the social sector, and interned at Pacta, which provides legal support to non-profits."
   }
 ]
