@@ -1,8 +1,7 @@
 /* PUCAR Centre homepage hero (Dec 2026)
    1. Rotating ideas: "In the courts of the future, <idea>". The ideas are
       read from the "future we imagine" cards (.future-idea) further down
-      the page, so editing those cards updates the hero as well. One tick
-      per idea shows progress and lets visitors jump to any idea.
+      the page, so editing those cards updates the hero as well.
    2. Background video: muted, looping, starts at a random point in the
       middle of the clip, and fades in only once it is actually playing
       (until then the poster frame shows).
@@ -12,7 +11,6 @@
 (function () {
   var hero = document.getElementById("intro");
   var rot = document.getElementById("heroRotator");
-  var ticksEl = document.getElementById("heroTicks");
   var pauseBtn = document.getElementById("heroPause");
   var video = document.getElementById("heroVideo");
   if (!hero || !rot) return;
@@ -37,39 +35,21 @@
     return s;
   });
 
-  var ticks = ideas.map(function (t, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "hero-tick" + (i === 0 ? " is-active" : "");
-    b.setAttribute("aria-label", "Show idea " + (i + 1) + " of " + ideas.length + ": " + t);
-    b.innerHTML = '<span class="hero-tick-fill"></span>';
-    b.addEventListener("click", function () { go(i, true); });
-    if (ticksEl) ticksEl.appendChild(b);
-    return b;
-  });
-  hero.style.setProperty("--hero-dur", DURATION + "ms");
 
   var current = 0, timer = null, paused = reduce, visible = true;
 
-  function go(i, fromUser) {
-    if (i === current) { if (fromUser) restart(); return; }
+  function go(i) {
+    if (i === current) return;
     var prev = current;
     spans[prev].classList.remove("is-active");
     spans[prev].classList.add("is-leaving");
     setTimeout(function () { spans[prev].classList.remove("is-leaving"); }, 700);
     spans[i].classList.add("is-active");
-    ticks.forEach(function (t, k) {
-      t.classList.toggle("is-active", k === i);
-      t.classList.toggle("is-done", k < i);
-    });
     current = i;
     restart();
   }
   function restart() {
     clearTimeout(timer);
-    // retrigger the active tick's fill animation
-    var t = ticks[current];
-    if (t) { t.classList.remove("is-active"); void t.offsetWidth; t.classList.add("is-active"); }
     if (!paused && visible && ideas.length > 1) {
       timer = setTimeout(function () { go((current + 1) % ideas.length); }, DURATION);
     }

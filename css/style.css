@@ -7346,8 +7346,8 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 
 /* ================= HERO (Dec 2026 redesign) =================
    Full-bleed muted video (poster frame underneath until it plays) behind a
-   forest scrim, rotating ideas in the headline, progress ticks and a pause
-   button. Text sits on at least ~80% forest on the copy side, so it stays
+   forest scrim, rotating ideas in the headline, and a small pause
+   button in the corner. Text sits on at least ~80% forest on the copy side, so it stays
    readable whatever frame the video shows. */
 .intro-hero.hero-v{
   position:relative;
@@ -7415,42 +7415,25 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 }
 .hero-idea.is-active{ opacity:1; transform:none; filter:none; }
 .hero-idea.is-leaving{ opacity:0; transform:translateY(-.28em); filter:blur(6px); }
-.hero-controls{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:26px 0 26px; }
-.hero-ticks{ display:flex; gap:6px; }
-.hero-tick{
-  position:relative;
-  width:30px; height:20px; padding:0;
-  border:0; background:transparent; cursor:pointer;
-}
-.hero-tick::before,
-.hero-tick-fill{
-  content:"";
-  position:absolute; left:0; right:0; top:8px;
-  height:4px; border-radius:4px;
-}
-.hero-tick::before{ background:rgba(251,248,242,.26); }
-.hero-tick-fill{ right:auto; width:0; background:var(--green); }
-.hero-tick.is-done .hero-tick-fill{ width:100%; }
-.hero-tick.is-active .hero-tick-fill{ animation:heroTick var(--hero-dur,4200ms) linear forwards; }
-.hero-v.is-paused .hero-tick.is-active .hero-tick-fill,
-.hero-v.is-offscreen .hero-tick.is-active .hero-tick-fill{ animation-play-state:paused; }
-@keyframes heroTick{ from{ width:0; } to{ width:100%; } }
-.hero-tick:focus-visible{ outline:2px solid var(--green); outline-offset:2px; border-radius:4px; }
+/* Quiet pause control in the hero's bottom-right corner (WCAG 2.2.2):
+   kept small and low-contrast so it doesn't compete with the headline. */
 .hero-pause{
+  position:absolute; right:clamp(16px,3vw,32px); bottom:clamp(16px,3vw,28px); z-index:2;
   display:inline-grid; place-items:center;
-  width:32px; height:32px; border-radius:50%;
-  border:1px solid rgba(251,248,242,.3);
-  background:rgba(251,248,242,.08);
-  color:var(--paper);
+  width:30px; height:30px; padding:0; border-radius:50%;
+  border:1px solid rgba(251,248,242,.18);
+  background:rgba(14,26,22,.25);
+  color:rgba(251,248,242,.55);
   cursor:pointer;
-  transition:background .2s ease;
+  transition:color .2s ease, background .2s ease, border-color .2s ease;
 }
-.hero-pause:hover{ background:rgba(251,248,242,.18); }
+.hero-pause:hover,
+.hero-pause:focus-visible{ color:var(--paper); background:rgba(14,26,22,.5); border-color:rgba(251,248,242,.4); }
+.hero-pause:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
 .hero-pause .i-play{ display:none; }
 .hero-v.is-paused .hero-pause .i-play{ display:block; }
 .hero-v.is-paused .hero-pause .i-pause{ display:none; }
-.hero-all{ font-size:.9rem; font-weight:600; color:rgba(251,248,242,.8); text-decoration:none; }
-.hero-all:hover{ color:var(--paper); }
+.hero-v .hero-title{ margin-bottom:26px; }
 .hero-hook{ color:rgba(251,248,242,.8); max-width:60ch; }
 .intro-hero.hero-v .btn-primary{ background:var(--green); color:var(--ink); }
 .intro-hero.hero-v .btn-primary:hover{ background:#51D79E; }
