@@ -7034,21 +7034,82 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   color:var(--paper);
   padding:clamp(72px,12vh,140px) clamp(20px,5vw,72px);
 }
-.why-now-inner{ max-width:1000px; margin:0 auto; }
+.why-now-inner{ max-width:1180px; margin:0 auto; }
 .why-now .beat-eyebrow{ color:var(--green); }
-.why-now-lines{
-  margin:0;
-  display:grid;
-  gap:.5em;
-  font-family:var(--font-display);
-  font-weight:500;
-  font-size:clamp(1.6rem,3.6vw,2.8rem);
-  line-height:1.15;
-  color:rgba(251,248,242,.62);
+.why-now-eyebrow{ margin:0 0 clamp(22px,4vh,40px); font-family:var(--font-body); font-size:.78rem; font-weight:600; line-height:1.4; }
+
+/* three illustrated beats: past, pressure, answer */
+.wn-beats{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2vw,24px);
 }
-.why-now-lines span{ display:block; }
-.why-now-turn{ color:var(--paper); }
-.why-now-turn em{ font-style:italic; font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--green); }
+.wn-beat{
+  display:flex; flex-direction:column;
+  padding:clamp(22px,2.6vw,32px);
+  border-radius:20px;
+  background:rgba(251,248,242,.04);
+  border:1px solid rgba(251,248,242,.09);
+}
+.wn-beat--turn{
+  background:rgba(48,207,140,.09);
+  border-color:rgba(48,207,140,.28);
+}
+.wn-art{
+  width:100%; max-width:260px; height:auto; aspect-ratio:240/150;
+  margin:0 0 22px;
+  fill:none; stroke:rgba(251,248,242,.55); stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round;
+  overflow:visible;
+}
+.wn-art .wn-accent{ stroke:var(--green); stroke-width:2; }
+.wn-art .wn-faint{ stroke:rgba(251,248,242,.28); }
+.wn-art .wn-orbit{ stroke:rgba(48,207,140,.35); stroke-dasharray:3 6; }
+.wn-art .wn-node{ fill:var(--green); stroke:none; }
+.wn-label{
+  margin:0 0 8px;
+  font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(251,248,242,.5);
+}
+.wn-beat--turn .wn-label{ color:var(--green); }
+.wn-text{
+  margin:0;
+  font-family:var(--font-display); font-weight:500;
+  font-size:clamp(1.25rem,1.9vw,1.6rem); line-height:1.25;
+  color:rgba(251,248,242,.85);
+  text-wrap:balance;
+}
+.wn-beat--turn .wn-text{ color:var(--paper); }
+.wn-text em{ font-style:italic; font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--green); }
+
+/* draw-on: shapes with pathLength=1 trace themselves when the section
+   comes into view (js/why-now.js adds .is-in); beats follow one another */
+.why-now.js-draw .wn-art [pathLength]{ stroke-dasharray:1; stroke-dashoffset:1; }
+.why-now.js-draw .wn-art .wn-node,
+.why-now.js-draw .wn-art .wn-orbit{ opacity:0; transition:opacity .6s ease; }
+.why-now.js-draw .wn-beat{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.why-now.js-draw.is-in .wn-beat{ opacity:1; transform:none; }
+.why-now.js-draw.is-in .wn-art [pathLength]{ stroke-dashoffset:0; transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1); }
+.why-now.js-draw.is-in .wn-art .wn-node,
+.why-now.js-draw.is-in .wn-art .wn-orbit{ opacity:1; }
+.why-now.js-draw.is-in .wn-beat:nth-child(2),
+.why-now.js-draw.is-in .wn-beat:nth-child(2) .wn-art *{ transition-delay:.35s; }
+.why-now.js-draw.is-in .wn-beat:nth-child(3),
+.why-now.js-draw.is-in .wn-beat:nth-child(3) .wn-art *{ transition-delay:.7s; }
+.why-now.js-draw.is-in .wn-beat:nth-child(3) .wn-orbit{ transition-delay:1.6s; }
+.why-now.js-draw.is-in .wn-beat:nth-child(3) .wn-node{ transition-delay:1.9s; }
+
+@media (max-width:860px){
+  .wn-beats{ grid-template-columns:1fr; }
+  .wn-beat{ display:grid; grid-template-columns:120px 1fr; column-gap:18px; align-items:center; }
+  .wn-art{ grid-row:span 2; margin:0; max-width:none; }
+  .wn-label{ align-self:end; margin-bottom:4px; }
+  .wn-text{ align-self:start; font-size:1.15rem; }
+}
+@media (prefers-reduced-motion: reduce){
+  .why-now.js-draw .wn-beat,
+  .why-now.js-draw .wn-art *{ transition:none !important; }
+}
 
 /* the future we imagine */
 .future{ background:var(--cream); padding:clamp(64px,10vh,120px) clamp(20px,5vw,72px); }

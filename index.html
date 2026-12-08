@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Source+Sans+3:wght@400;500;600;700&family=Comic+Relief&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=mxecip0b" />
+<link rel="stylesheet" href="css/style.css?v=mxecoic8" />
 <link rel="icon" type="image/png" href="/assets/pucar-new-favicon.png" />
 <link rel="apple-touch-icon" href="/assets/pucar-new-favicon.png" />
 </head>
@@ -308,15 +308,61 @@
       </div>
     </div>
   </section>
-  <!-- ================= WHY NOW ================= -->
+  <!-- ================= WHY NOW =================
+       Three illustrated beats (copy doc wording). Line drawings draw on
+       when the section scrolls into view (js/why-now.js); the third beat,
+       the answer, is the lit one. -->
   <section class="why-now" id="why-now" aria-labelledby="whyNowTitle">
     <div class="why-now-inner">
-      <p class="beat-eyebrow">Why now</p>
-      <h2 class="why-now-lines" id="whyNowTitle">
-        <span>Our courts were designed for a different century.</span>
-        <span>The pace of change will bring more disputes, and more complex ones.</span>
-        <span class="why-now-turn">The problem is design. Justice must be <em>redesigned around people.</em></span>
-      </h2>
+      <h2 class="beat-eyebrow why-now-eyebrow" id="whyNowTitle">Why now</h2>
+      <ol class="wn-beats">
+        <li class="wn-beat">
+          <svg class="wn-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M36 124h168"/>
+            <rect pathLength="1" x="60" y="96" width="120" height="24" rx="3"/>
+            <rect pathLength="1" x="52" y="72" width="132" height="24" rx="3"/>
+            <rect pathLength="1" x="64" y="48" width="112" height="24" rx="3"/>
+            <path pathLength="1" d="M74 60h34M66 84h50M74 108h40"/>
+            <path pathLength="1" class="wn-accent" d="M150 48v72M150 46c-12-12-24-5-16 3M150 46c12-12 24-5 16 3"/>
+            <path pathLength="1" class="wn-faint" d="M188 40c8-4 14 2 10 8M44 58c-6-4-2-12 6-10"/>
+          </svg>
+          <p class="wn-label">The past</p>
+          <p class="wn-text">Our courts were designed for a different century.</p>
+        </li>
+        <li class="wn-beat">
+          <svg class="wn-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M36 124h168"/>
+            <path pathLength="1" class="wn-accent" d="M44 112 76 104 104 108 132 84 160 74 196 32"/>
+            <path pathLength="1" class="wn-faint" d="M132 84l14 18M160 74l18 12M160 74l-6-18M196 32l12 10M196 32l-14-4"/>
+            <circle pathLength="1" cx="76" cy="104" r="3.5"/>
+            <circle pathLength="1" cx="104" cy="108" r="3.5"/>
+            <circle pathLength="1" cx="132" cy="84" r="4.5"/>
+            <circle pathLength="1" cx="160" cy="74" r="5.5"/>
+            <circle pathLength="1" class="wn-accent" cx="196" cy="32" r="7"/>
+            <circle pathLength="1" class="wn-faint" cx="146" cy="102" r="3"/>
+            <circle pathLength="1" class="wn-faint" cx="178" cy="86" r="3"/>
+            <circle pathLength="1" class="wn-faint" cx="154" cy="56" r="3"/>
+            <circle pathLength="1" class="wn-faint" cx="208" cy="42" r="3"/>
+            <circle pathLength="1" class="wn-faint" cx="182" cy="28" r="3"/>
+          </svg>
+          <p class="wn-label">The pressure</p>
+          <p class="wn-text">The pace of change will bring more disputes, and more complex ones.</p>
+        </li>
+        <li class="wn-beat wn-beat--turn">
+          <svg class="wn-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <circle class="wn-orbit" cx="120" cy="78" r="52"/>
+            <circle pathLength="1" class="wn-accent" cx="120" cy="66" r="11"/>
+            <path pathLength="1" class="wn-accent" d="M98 104c0-15 10-24 22-24s22 9 22 24"/>
+            <rect pathLength="1" x="160" y="36" width="16" height="26" rx="3"/>
+            <path pathLength="1" d="M60 52h18v22H60zM64 59h10M64 65h8"/>
+            <path pathLength="1" d="M52 92l14-8 14 8zM55 96v14M61 96v14M71 96v14M77 96v14M50 112h32"/>
+            <path pathLength="1" d="M164 94h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-12l-6 6v-6h-4a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4zM168 101h14M168 106h9"/>
+            <circle class="wn-node" cx="120" cy="26" r="3.5"/>
+          </svg>
+          <p class="wn-label">The answer</p>
+          <p class="wn-text">The problem is design. Justice must be <em>redesigned around people.</em></p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -712,14 +758,15 @@
   <p class="footer-copy"><span class="footer-legal">The PUCAR Centre is hosted at the Indian Institute of Technology Kanpur, in partnership with <a href="https://www.agami.in" target="_blank" rel="noopener">Agami</a> (the tradename of Vayam Forum for Citizenship, a registered Section 8 non-profit), and funded by philanthropy. Everything it creates is a public good.</span><br />© 2026 PUCAR &ndash; Centre for Digital Innovation in Justice.</p>
 </footer>
 
-<script src="js/india-map-data.js?v=mxecip0b"></script>
-<script src="js/india-map.js?v=mxecip0b"></script>
-<script src="js/reach-scrolly.js?v=mxecip0b"></script>
-<script src="js/script.js?v=mxecip0b"></script>
-<script src="js/mobile-nav.js?v=mxecip0b"></script>
-<script src="js/view-toggle.js?v=mxecip0b"></script>
-<script src="js/resources.js?v=mxecip0b"></script>
-<script src="js/contact.js?v=mxecip0b"></script>
-<script src="js/hero.js?v=mxecip0b"></script>
+<script src="js/india-map-data.js?v=mxecoic8"></script>
+<script src="js/india-map.js?v=mxecoic8"></script>
+<script src="js/why-now.js?v=mxecoic8"></script>
+<script src="js/reach-scrolly.js?v=mxecoic8"></script>
+<script src="js/script.js?v=mxecoic8"></script>
+<script src="js/mobile-nav.js?v=mxecoic8"></script>
+<script src="js/view-toggle.js?v=mxecoic8"></script>
+<script src="js/resources.js?v=mxecoic8"></script>
+<script src="js/contact.js?v=mxecoic8"></script>
+<script src="js/hero.js?v=mxecoic8"></script>
 </body>
 </html>
