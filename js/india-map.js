@@ -25,7 +25,7 @@
   var host = document.getElementById("reachMap");
   var listHost = document.getElementById("reachList");
   var D = window.INDIA_MAP;
-  if (!host || !listHost || !D) return;
+  if (!host || !D) return; // listHost is optional (the scroll-driven homepage has no card list)
 
   var SVGNS = "http://www.w3.org/2000/svg";
   var W = D.vb[0], H = D.vb[1];
@@ -273,13 +273,13 @@
   function nationalDots() {
     clearDots();
     D.regions.forEach(function (r) {
-      if (r.dot) addDot(r.dot[0], r.dot[1], r.live, r.label + (r.live ? " — live" : " — coming soon"), false);
+      if (r.dot) addDot(r.dot[0], r.dot[1], r.live, r.label + (r.live ? ": live" : ": coming soon"), false);
     });
   }
   function regionDots(r) {
     clearDots();
     r.courts.forEach(function (c) {
-      if (c.c) addDot(c.c[0], c.c[1], c.live, c.n + (c.live ? " — live" : " — coming soon"), true);
+      if (c.c) addDot(c.c[0], c.c[1], c.live, c.n + (c.live ? ": live" : ": coming soon"), true);
     });
   }
 
@@ -298,6 +298,16 @@
 
   /* ---------- selection ---------- */
   var current = "all";
+  function announce(id) {
+    host.dispatchEvent(new CustomEvent("mapselect", { detail: id }));
+  }
+  // used by js/reach-scrolly.js to drive the map from the page scroll
+  window.PucarMap = {
+    show: function (id) {
+      if (id === current) return;
+      if (id === "all") selectAll(); else selectRegion(id);
+    }
+  };
   function selectAll() {
     current = "all";
     D.regions.forEach(function (r) {
@@ -313,6 +323,7 @@
     showMeta(null);
     setRowActive("all");
     hideTip();
+    announce("all");
   }
 
   function selectRegion(id) {
@@ -343,6 +354,7 @@
     setRowActive(id);
     pingCard(id);   // clicking a state on the map lands you on its card + opens its district list
     hideTip();
+    announce(id);
   }
 
   // clicking a NON-active state: lift it with a coming-soon note
@@ -364,7 +376,7 @@
     showMeta(null);
     setRowActive(null);
     setTimeout(function () {
-      if (current === "state:" + name) showTip(titleCase(name) + " — coming soon", s.c[0], s.c[1]);
+      if (current === "state:" + name) showTip(titleCase(name) + ": coming soon", s.c[0], s.c[1]);
     }, reduce ? 0 : 300);
   }
 
@@ -481,8 +493,10 @@
     if (c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  makeRow("all", "All India", "Every state we're building toward", null);
-  D.regions.forEach(function (r) { makeRow(r.id, r.label, r.sub, r.live); });
+  if (listHost) {
+    makeRow("all", "All India", "Every state we're building toward", null);
+    D.regions.forEach(function (r) { makeRow(r.id, r.label, r.sub, r.live); });
+  }
 
   /* ---------- state click/hover on the map ---------- */
   D.states.forEach(function (s) {

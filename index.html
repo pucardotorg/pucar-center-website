@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Source+Sans+3:wght@400;500;600;700&family=Comic+Relief&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=mxecdr4v" />
+<link rel="stylesheet" href="css/style.css?v=mxecip0b" />
 <link rel="icon" type="image/png" href="/assets/pucar-new-favicon.png" />
 <link rel="apple-touch-icon" href="/assets/pucar-new-favicon.png" />
 </head>
@@ -218,22 +218,96 @@
     </button>
   </dialog>
 
-  <!-- ================= PROOF STRIP (copy doc section 2) ================= -->
-  <section class="proof-strip" id="proof" aria-labelledby="proofTitle">
-    <div class="proof-strip-inner">
-      <div class="proof-strip-head">
-        <p class="beat-eyebrow">Proof</p>
-        <h2 class="section-title" id="proofTitle">Deep expertise. <em>Proven in courts.</em></h2>
-        <p class="proof-caption">24x7 ON Court, Kollam, with the High Court of Kerala.</p>
+  <!-- ================= WHERE WE WORK + PROOF (map, scroll-driven) =================
+       The map stays pinned while the page scrolls through four stops (All
+       India, Kerala, Punjab & Haryana, Gujarat); js/reach-scrolly.js moves
+       the map (js/india-map.js) and swaps the panel, counting the figures to
+       each place's numbers. The Kerala stop carries the Kollam proof
+       figures (copy doc section 2). Tabs jump straight to a stop. -->
+  <section class="reach reach--scrolly" id="courts" aria-labelledby="reachTitle">
+    <div class="rs-track" id="reachTrack">
+      <div class="rs-sticky">
+        <div class="rs-inner">
+          <div class="rs-copy">
+            <p class="beat-eyebrow">Where we work</p>
+            <h2 class="reach-title" id="reachTitle">Deep expertise. <em>Proven in courts.</em></h2>
+            <div class="rs-tabs" role="tablist" aria-label="Places">
+              <button class="rs-tab is-active" type="button" role="tab" aria-selected="true" data-step="all">All India</button>
+              <button class="rs-tab" type="button" role="tab" aria-selected="false" data-step="kerala">Kerala</button>
+              <button class="rs-tab" type="button" role="tab" aria-selected="false" data-step="ph">Punjab &amp; Haryana</button>
+              <button class="rs-tab" type="button" role="tab" aria-selected="false" data-step="gujarat">Gujarat</button>
+            </div>
+            <div class="rs-panels" aria-live="polite">
+              <div class="rs-panel is-active" data-step="all">
+                <div class="rs-place"><h3>Three High Courts. One approach.</h3></div>
+                <p class="rs-line">One dispute type, one court, one state at a time.</p>
+                <ul class="rs-stats rs-stats--counts">
+            <li class="rs-stat rs-stat--count">
+              <span class="rs-val"><span class="rs-num" data-from="0" data-to="3">3</span></span>
+              <span class="rs-label">High Courts we partner with</span>
+            </li>
+            <li class="rs-stat rs-stat--count">
+              <span class="rs-val"><span class="rs-num" data-from="0" data-to="10">10</span></span>
+              <span class="rs-label">courts live or on the way</span>
+            </li>
+            <li class="rs-stat rs-stat--count">
+              <span class="rs-val"><span class="rs-num" data-from="0" data-to="5">5</span></span>
+              <span class="rs-label">states and union territories</span>
+            </li>
+                </ul>
+              </div>
+              <div class="rs-panel" data-step="kerala">
+                <div class="rs-place"><h3>Kerala</h3><span class="rs-status is-live"><span class="rs-live-dot" aria-hidden="true"></span>Live</span></div>
+                <p class="rs-line">24x7 ON Court, Kollam, with the High Court of Kerala. Thrissur is next.</p>
+                <ul class="rs-stats">
+            <li class="rs-stat">
+              <span class="rs-label">Average time to disposal</span>
+              <span class="rs-val"><s class="rs-before"><span class="visually-hidden">from </span>2 years</s><span class="rs-arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden">to </span><span class="rs-num" data-from="24" data-to="8">8</span><span class="rs-unit">months</span></span>
+            </li>
+            <li class="rs-stat">
+              <span class="rs-label">Time between hearings</span>
+              <span class="rs-val"><s class="rs-before"><span class="visually-hidden">from </span>60 days</s><span class="rs-arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden">to </span><span class="rs-num" data-from="60" data-to="17">17</span><span class="rs-unit">days</span></span>
+            </li>
+            <li class="rs-stat">
+              <span class="rs-label">Effective hearings</span>
+              <span class="rs-val"><s class="rs-before"><span class="visually-hidden">from </span>19%</s><span class="rs-arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden">to </span><span class="rs-num" data-from="19" data-to="60">60</span><span class="rs-unit">%</span></span>
+            </li>
+                </ul>
+                <a class="rs-link" href="/dristi/#deployments">Explore Kerala in detail <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              <div class="rs-panel" data-step="ph">
+                <div class="rs-place"><h3>Punjab &amp; Haryana</h3><span class="rs-status">Coming soon</span></div>
+                <p class="rs-line">24x7 ON Courts with the High Court of Punjab and Haryana.</p>
+                <ul class="rs-stats rs-stats--counts">
+            <li class="rs-stat rs-stat--count">
+              <span class="rs-val"><span class="rs-num" data-from="0" data-to="4">4</span></span>
+              <span class="rs-label">courts on the way</span>
+            </li>
+            <li class="rs-stat rs-stat--count">
+              <span class="rs-val"><span class="rs-num" data-from="0" data-to="3">3</span></span>
+              <span class="rs-label">states and union territories</span>
+            </li>
+                </ul>
+          <ul class="rs-courts" aria-label="Courts"><li>Panchkula</li><li>Gurugram</li><li>Chandigarh</li><li>Mohali</li></ul>
+              </div>
+              <div class="rs-panel" data-step="gujarat">
+                <div class="rs-place"><h3>Gujarat</h3><span class="rs-status">Coming soon</span></div>
+                <p class="rs-line">SARAS 2.0 with the High Court of Gujarat.</p>
+                <ul class="rs-stats rs-stats--counts">
+            <li class="rs-stat rs-stat--count">
+              <span class="rs-val"><span class="rs-num" data-from="0" data-to="4">4</span></span>
+              <span class="rs-label">courts on the way</span>
+            </li>
+                </ul>
+          <ul class="rs-courts" aria-label="Courts"><li>Ahmedabad</li><li>Rajkot</li><li>Vadodara</li><li>Surat</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="reach-map" id="reachMap"></div>
+        </div>
       </div>
-      <ul class="proof-stats">
-        <li class="proof-stat"><span class="proof-kind">Efficiency</span><span class="proof-measure">Average time to disposal</span><span class="proof-vals"><span class="proof-before"><span class="visually-hidden">Before: </span>2 years</span><span class="proof-arrow" aria-hidden="true">&rarr;</span><span class="proof-now"><span class="visually-hidden">Now: </span>8 months</span></span></li>
-        <li class="proof-stat"><span class="proof-kind">Predictability</span><span class="proof-measure">Time between hearings</span><span class="proof-vals"><span class="proof-before"><span class="visually-hidden">Before: </span>60 days</span><span class="proof-arrow" aria-hidden="true">&rarr;</span><span class="proof-now"><span class="visually-hidden">Now: </span>17 days</span></span></li>
-        <li class="proof-stat"><span class="proof-kind">Predictability</span><span class="proof-measure">Effective hearings</span><span class="proof-vals"><span class="proof-before"><span class="visually-hidden">Before: </span>19%</span><span class="proof-arrow" aria-hidden="true">&rarr;</span><span class="proof-now"><span class="visually-hidden">Now: </span>60%</span></span></li>
-      </ul>
     </div>
   </section>
-
   <!-- ================= WHY NOW ================= -->
   <section class="why-now" id="why-now" aria-labelledby="whyNowTitle">
     <div class="why-now-inner">
@@ -356,19 +430,6 @@
   <!-- EXPERTISE:END -->
 
   <!-- ================= COURTS WE PARTNER WITH (interactive India map) ================= -->
-  <section class="reach" id="courts">
-    <div class="reach-inner">
-      <div class="reach-head">
-        <p class="beat-eyebrow">Our work</p>
-        <h2 class="reach-title">Courts we partner with.</h2>
-        <p class="reach-lead">The High Courts of Kerala, Punjab and Haryana, and Gujarat. One dispute type, one court, one state at a time: pick a place to see what is live today, and what comes next.</p>
-      </div>
-      <div class="reach-grid">
-        <div class="reach-list" id="reachList" role="tablist" aria-label="Regions"></div>
-        <div class="reach-map" id="reachMap"></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= WHO WE ARE =================
        Injected from content/team/team.json by scripts/build-jobs.js
@@ -651,13 +712,14 @@
   <p class="footer-copy"><span class="footer-legal">The PUCAR Centre is hosted at the Indian Institute of Technology Kanpur, in partnership with <a href="https://www.agami.in" target="_blank" rel="noopener">Agami</a> (the tradename of Vayam Forum for Citizenship, a registered Section 8 non-profit), and funded by philanthropy. Everything it creates is a public good.</span><br />© 2026 PUCAR &ndash; Centre for Digital Innovation in Justice.</p>
 </footer>
 
-<script src="js/india-map-data.js?v=mxecdr4v"></script>
-<script src="js/india-map.js?v=mxecdr4v"></script>
-<script src="js/script.js?v=mxecdr4v"></script>
-<script src="js/mobile-nav.js?v=mxecdr4v"></script>
-<script src="js/view-toggle.js?v=mxecdr4v"></script>
-<script src="js/resources.js?v=mxecdr4v"></script>
-<script src="js/contact.js?v=mxecdr4v"></script>
-<script src="js/hero.js?v=mxecdr4v"></script>
+<script src="js/india-map-data.js?v=mxecip0b"></script>
+<script src="js/india-map.js?v=mxecip0b"></script>
+<script src="js/reach-scrolly.js?v=mxecip0b"></script>
+<script src="js/script.js?v=mxecip0b"></script>
+<script src="js/mobile-nav.js?v=mxecip0b"></script>
+<script src="js/view-toggle.js?v=mxecip0b"></script>
+<script src="js/resources.js?v=mxecip0b"></script>
+<script src="js/contact.js?v=mxecip0b"></script>
+<script src="js/hero.js?v=mxecip0b"></script>
 </body>
 </html>
