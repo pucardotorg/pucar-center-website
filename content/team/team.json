@@ -63,5 +63,21 @@
     "photo": "/assets/team/garvita-gupta.jpg",
     "linkedin": "https://www.linkedin.com/in/garvita-gupta-5412911b0/",
     "bio": "Garvita works on governance and justice innovation at the PUCAR Centre, which she joined after interning with Agami. She holds a Master's in Public Policy from NLSIU and studied political science at LSR, Delhi. At NLSIU she was a research assistant on a GenAI consumer-grievance project with Meta, IIT Bombay and the Department of Consumer Affairs, and she has been a fellow at Climate Collective and a tech-policy intern at The Dialogue."
+  },
+  {
+    "slug": "mallika-dandekar",
+    "name": "Mallika Dandekar",
+    "role": "Senior Research Associate, XKDR",
+    "photo": "/assets/team/mallika-dandekar.jpg",
+    "linkedin": "https://www.linkedin.com/in/mallikadandekar/",
+    "bio": "Mallika is a Senior Research Associate at XKDR. At the PUCAR Centre, she supports the team with research and data analysis to fuel data-backed legal systems reform. Prior to this, she briefly litigated at the Bombay High Court before transitioning to a career in public policy and legal research. Mallika holds a law degree from Government Law College, Mumbai."
+  },
+  {
+    "slug": "pooja-hp",
+    "name": "Pooja HP",
+    "role": "Software Engineer",
+    "photo": "/assets/team/pooja-hp.jpg",
+    "linkedin": "https://www.linkedin.com/in/pooja-h-p-9b6854210",
+    "bio": "Pooja HP is a software engineer working with AI technologies. Currently at the PUCAR Centre, she works on building technology for the justice ecosystem in India. Previously, she worked at Reckonsys, contributing to AI-powered products at different stages of development, from early prototypes to production systems, with a focus on backend engineering."
   }
 ]
