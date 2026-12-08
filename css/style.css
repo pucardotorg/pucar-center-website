@@ -7711,3 +7711,67 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 @media (prefers-reduced-motion: reduce){
   .rs-panel{ transform:none; transition:opacity .2s ease, visibility 0s linear .2s; }
 }
+
+/* ================= EXPERTISE: three fronts as overlapping circles =================
+   Homepage only (scripts/build-jobs.js expertiseSection()). The circles
+   multiply where they overlap, so "Lasting change" sits in the darkest
+   middle. Hovering/focusing a front in the list (or its circle) lights it
+   and dims the others (js/home-expertise.js toggles data-active). */
+.expertise--venn .xv{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(32px,6vw,96px); align-items:center;
+}
+.xv-figure{ margin:0; }
+.xv-svg{ display:block; width:100%; max-width:500px; height:auto; margin:0 auto; overflow:visible; }
+.xv-circle{
+  mix-blend-mode:multiply;
+  stroke:rgba(17,31,38,.16); stroke-width:1;
+  transition:opacity .35s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+  transform-box:fill-box; transform-origin:center;
+}
+.xv-circle--knowledge{ fill:var(--green-soft); }
+.xv-circle--technology{ fill:var(--pink-soft); }
+.xv-circle--governance{ fill:#D9E3EE; }
+.xv-label{
+  font-family:var(--font-display); font-weight:500; font-size:19px;
+  fill:var(--ink); transition:opacity .35s ease;
+}
+.xv-core{
+  font-family:var(--font-display); font-style:italic; font-weight:500; font-size:17px;
+  font-variation-settings:"SOFT" 100, "WONK" 1;
+  fill:var(--forest);
+}
+.expertise--venn[data-active] .xv-circle:not(.is-on),
+.expertise--venn[data-active] .xv-label:not(.is-on){ opacity:.35; }
+.expertise--venn .xv-circle.is-on{ transform:scale(1.03); stroke:rgba(17,31,38,.32); }
+
+.xv-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.xv-item{
+  display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center;
+  padding:18px 20px; border-radius:18px;
+  color:var(--ink); text-decoration:none;
+  transition:background .25s ease, box-shadow .25s ease;
+}
+.xv-item:hover, .xv-item:focus-visible, .xv-item.is-on{
+  background:var(--paper); box-shadow:0 10px 30px rgba(36,30,26,.08);
+}
+.xv-item:focus-visible{ outline:2px solid var(--forest); outline-offset:2px; }
+.xv-dot{ width:14px; height:14px; border-radius:50%; border:1px solid rgba(17,31,38,.2); }
+.xv-dot--knowledge{ background:var(--green-soft); }
+.xv-dot--technology{ background:var(--pink-soft); }
+.xv-dot--governance{ background:#D9E3EE; }
+.xv-text{ display:flex; flex-direction:column; gap:4px; }
+.xv-name{ font-family:var(--font-display); font-weight:500; font-size:clamp(1.6rem,2.4vw,2.1rem); line-height:1.05; }
+.xv-tag{ font-size:1rem; line-height:1.45; color:var(--ink-soft); }
+.xv-arrow{ font-size:1.2rem; color:var(--ink-soft); transition:transform .25s ease, color .25s ease; }
+.xv-item:hover .xv-arrow, .xv-item.is-on .xv-arrow{ transform:translateX(4px); color:var(--ink); }
+
+@media (max-width:860px){
+  .expertise--venn .xv{ grid-template-columns:1fr; gap:20px; }
+  .xv-svg{ max-width:340px; }
+  .xv-item{ padding:14px 12px; gap:14px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .xv-circle, .xv-label{ transition:none; }
+  .expertise--venn .xv-circle.is-on{ transform:none; }
+}

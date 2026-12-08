@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Source+Sans+3:wght@400;500;600;700&family=Comic+Relief&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=mxecwbge" />
+<link rel="stylesheet" href="css/style.css?v=mxecxokj" />
 <link rel="icon" type="image/png" href="/assets/pucar-new-favicon.png" />
 <link rel="apple-touch-icon" href="/assets/pucar-new-favicon.png" />
 </head>
@@ -396,36 +396,43 @@
        scripts/build-jobs.js (expertiseSection()), the same data the
        /expertise/ page renders. Don't hand-edit between EXPERTISE:START/END. -->
   <!-- EXPERTISE:START -->
-<section class="expertise" id="expertise" aria-labelledby="expertiseTitle">
+<section class="expertise expertise--venn" id="expertise" aria-labelledby="expertiseTitle">
   <div class="expertise-inner">
     <div class="expertise-head">
       <p class="beat-eyebrow">Our areas of expertise</p>
       <h2 class="expertise-title" id="expertiseTitle">Lasting transformation needs change on <em>three fronts.</em></h2>
       <p class="expertise-lead">The PUCAR Centre brings expertise across all three, drawing on IIT Kanpur, Agami and its wider community.</p>
     </div>
-    <ol class="ex-grid">
-      <li><a class="ex-card" href="/expertise/#knowledge">
-        <span class="ex-card-top"><span class="ex-num">01</span><span class="ex-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.6 5.6M7.6 11.6l2 2 3.8-4.4"/></svg></span></span>
-        <span class="ex-card-title">Knowledge</span>
-        <span class="ex-card-tag">Understanding what to change</span>
-        <span class="ex-card-body">Using data, research and the experience of users to find where justice breaks down, and to re-engineer processes in new ways.</span>
-        <span class="ex-card-more">Learn more <span aria-hidden="true">&rarr;</span></span>
+    <div class="xv">
+      <figure class="xv-figure" aria-hidden="true">
+        <svg class="xv-svg" viewBox="0 0 420 400" focusable="false">
+        <circle class="xv-circle xv-circle--knowledge" data-front="knowledge" cx="150" cy="150" r="118"/>
+        <circle class="xv-circle xv-circle--technology" data-front="technology" cx="270" cy="150" r="118"/>
+        <circle class="xv-circle xv-circle--governance" data-front="governance" cx="210" cy="254" r="118"/>
+        <text class="xv-label" data-front="knowledge" x="104" y="118" text-anchor="middle">Knowledge</text>
+        <text class="xv-label" data-front="technology" x="316" y="118" text-anchor="middle">Technology</text>
+        <text class="xv-label" data-front="governance" x="210" y="318" text-anchor="middle">Governance</text>
+        <text class="xv-core" x="210" y="180" text-anchor="middle"><tspan x="210">Lasting</tspan><tspan x="210" dy="1.15em">change</tspan></text>
+        </svg>
+      </figure>
+      <ol class="xv-list">
+      <li><a class="xv-item" data-front="knowledge" href="/expertise/#knowledge">
+        <span class="xv-dot xv-dot--knowledge" aria-hidden="true"></span>
+        <span class="xv-text"><span class="xv-name">Knowledge</span><span class="xv-tag">Understanding what to change</span></span>
+        <span class="xv-arrow" aria-hidden="true">&rarr;</span>
       </a></li>
-      <li><a class="ex-card" href="/expertise/#technology">
-        <span class="ex-card-top"><span class="ex-num">02</span><span class="ex-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.6" rx="2.2"/><path d="M8 20.6h8M12 16.6v4M9.4 8.4 7.2 10.3l2.2 1.9M14.6 8.4l2.2 1.9-2.2 1.9"/></svg></span></span>
-        <span class="ex-card-title">Technology</span>
-        <span class="ex-card-tag">Building the tools that make change possible</span>
-        <span class="ex-card-body">Open-source court technology that courts own, and standards for court systems and the responsible use of AI.</span>
-        <span class="ex-card-more">Learn more <span aria-hidden="true">&rarr;</span></span>
+      <li><a class="xv-item" data-front="technology" href="/expertise/#technology">
+        <span class="xv-dot xv-dot--technology" aria-hidden="true"></span>
+        <span class="xv-text"><span class="xv-name">Technology</span><span class="xv-tag">Building the tools that make change possible</span></span>
+        <span class="xv-arrow" aria-hidden="true">&rarr;</span>
       </a></li>
-      <li><a class="ex-card" href="/expertise/#governance">
-        <span class="ex-card-top"><span class="ex-num">03</span><span class="ex-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.2 12 4l9 5.2H3Z"/><path d="M5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3 20.5h18M4 17.8h16"/></svg></span></span>
-        <span class="ex-card-title">Governance</span>
-        <span class="ex-card-tag">Helping courts lead, sustain and evolve change themselves</span>
-        <span class="ex-card-body">Helping courts lead, monitor and sustain change, build the capacity of their teams, and decide what to build or procure.</span>
-        <span class="ex-card-more">Learn more <span aria-hidden="true">&rarr;</span></span>
+      <li><a class="xv-item" data-front="governance" href="/expertise/#governance">
+        <span class="xv-dot xv-dot--governance" aria-hidden="true"></span>
+        <span class="xv-text"><span class="xv-name">Governance</span><span class="xv-tag">Helping courts lead, sustain and evolve change themselves</span></span>
+        <span class="xv-arrow" aria-hidden="true">&rarr;</span>
       </a></li>
-    </ol>
+      </ol>
+    </div>
   </div>
 </section>
 <section class="partner" id="partner" aria-labelledby="partnerTitle">
@@ -727,15 +734,16 @@
   <p class="footer-copy"><span class="footer-legal">The PUCAR Centre is hosted at the Indian Institute of Technology Kanpur, in partnership with <a href="https://www.agami.in" target="_blank" rel="noopener">Agami</a> (the tradename of Vayam Forum for Citizenship, a registered Section 8 non-profit), and funded by philanthropy. Everything it creates is a public good.</span><br />© 2026 PUCAR &ndash; Centre for Digital Innovation in Justice.</p>
 </footer>
 
-<script src="js/india-map-data.js?v=mxecwbge"></script>
-<script src="js/india-map.js?v=mxecwbge"></script>
-<script src="js/why-now.js?v=mxecwbge"></script>
-<script src="js/reach-scrolly.js?v=mxecwbge"></script>
-<script src="js/script.js?v=mxecwbge"></script>
-<script src="js/mobile-nav.js?v=mxecwbge"></script>
-<script src="js/view-toggle.js?v=mxecwbge"></script>
-<script src="js/resources.js?v=mxecwbge"></script>
-<script src="js/contact.js?v=mxecwbge"></script>
-<script src="js/hero.js?v=mxecwbge"></script>
+<script src="js/india-map-data.js?v=mxecxokj"></script>
+<script src="js/india-map.js?v=mxecxokj"></script>
+<script src="js/why-now.js?v=mxecxokj"></script>
+<script src="js/home-expertise.js?v=mxecxokj"></script>
+<script src="js/reach-scrolly.js?v=mxecxokj"></script>
+<script src="js/script.js?v=mxecxokj"></script>
+<script src="js/mobile-nav.js?v=mxecxokj"></script>
+<script src="js/view-toggle.js?v=mxecxokj"></script>
+<script src="js/resources.js?v=mxecxokj"></script>
+<script src="js/contact.js?v=mxecxokj"></script>
+<script src="js/hero.js?v=mxecxokj"></script>
 </body>
 </html>

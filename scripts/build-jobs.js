@@ -1654,23 +1654,42 @@ function partnerStepsHtml() {
 
 /* homepage: three expertise cards + how we partner (between EXPERTISE:START/END) */
 function expertiseSection() {
-  const cards = EXPERTISE.map(function (e, i) {
-    return '      <li><a class="ex-card" href="/expertise/#' + e.id + '">\n' +
-      '        <span class="ex-card-top"><span class="ex-num">0' + (i + 1) + '</span><span class="ex-icon">' + exIcon(e.id) + "</span></span>\n" +
-      '        <span class="ex-card-title">' + esc(e.t) + "</span>\n" +
-      '        <span class="ex-card-tag">' + esc(e.tag) + "</span>\n" +
-      '        <span class="ex-card-body">' + esc(e.short) + "</span>\n" +
-      '        <span class="ex-card-more">Learn more <span aria-hidden="true">&rarr;</span></span>\n' +
+  /* Homepage (Dec 2026 redesign): a three-circle diagram, the three fronts
+     overlapping with "Lasting change" where all three meet, beside a plain
+     list of the fronts. Hovering or focusing a front lights its circle
+     (js/home-expertise.js). Full detail lives on /expertise/. */
+  const POS = { knowledge: [150, 150, 104, 118], technology: [270, 150, 316, 118], governance: [210, 254, 210, 318] };
+  const circles = EXPERTISE.map(function (e) {
+    const p = POS[e.id];
+    return '        <circle class="xv-circle xv-circle--' + e.id + '" data-front="' + e.id + '" cx="' + p[0] + '" cy="' + p[1] + '" r="118"/>';
+  }).join("\n");
+  const labels = EXPERTISE.map(function (e) {
+    const p = POS[e.id];
+    return '        <text class="xv-label" data-front="' + e.id + '" x="' + p[2] + '" y="' + p[3] + '" text-anchor="middle">' + esc(e.t) + "</text>";
+  }).join("\n");
+  const items = EXPERTISE.map(function (e) {
+    return '      <li><a class="xv-item" data-front="' + e.id + '" href="/expertise/#' + e.id + '">\n' +
+      '        <span class="xv-dot xv-dot--' + e.id + '" aria-hidden="true"></span>\n' +
+      '        <span class="xv-text"><span class="xv-name">' + esc(e.t) + '</span><span class="xv-tag">' + esc(e.tag) + "</span></span>\n" +
+      '        <span class="xv-arrow" aria-hidden="true">&rarr;</span>\n' +
       "      </a></li>";
   }).join("\n");
-  return '<section class="expertise" id="expertise" aria-labelledby="expertiseTitle">\n' +
+  const cards = "";
+  return '<section class="expertise expertise--venn" id="expertise" aria-labelledby="expertiseTitle">\n' +
     '  <div class="expertise-inner">\n' +
     '    <div class="expertise-head">\n' +
     '      <p class="beat-eyebrow">Our areas of expertise</p>\n' +
     '      <h2 class="expertise-title" id="expertiseTitle">Lasting transformation needs change on <em>three fronts.</em></h2>\n' +
     '      <p class="expertise-lead">The PUCAR Centre brings expertise across all three, drawing on IIT Kanpur, Agami and its wider community.</p>\n' +
     "    </div>\n" +
-    '    <ol class="ex-grid">\n' + cards + "\n    </ol>\n" +
+    '    <div class="xv">\n' +
+    '      <figure class="xv-figure" aria-hidden="true">\n' +
+    '        <svg class="xv-svg" viewBox="0 0 420 400" focusable="false">\n' + circles + "\n" + labels + "\n" +
+    '        <text class="xv-core" x="210" y="180" text-anchor="middle"><tspan x="210">Lasting</tspan><tspan x="210" dy="1.15em">change</tspan></text>\n' +
+    "        </svg>\n" +
+    "      </figure>\n" +
+    '      <ol class="xv-list">\n' + items + "\n      </ol>\n" +
+    "    </div>\n" +
     "  </div>\n" +
     "</section>\n" +
     '<section class="partner" id="partner" aria-labelledby="partnerTitle">\n' +
