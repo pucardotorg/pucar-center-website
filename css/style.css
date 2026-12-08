@@ -7050,19 +7050,16 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   background:rgba(251,248,242,.04);
   border:1px solid rgba(251,248,242,.09);
 }
-.wn-beat--turn{ background:rgba(48,207,140,.09); border-color:rgba(48,207,140,.28); }
 .wn-art{
   width:96px; height:64px; margin:0 0 20px;
   fill:none; stroke:rgba(251,248,242,.6); stroke-width:2;
   stroke-linecap:round; stroke-linejoin:round;
 }
-.wn-beat--turn .wn-art{ stroke:var(--green); }
 .wn-label{
   margin:0 0 8px;
   font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
   color:rgba(251,248,242,.5);
 }
-.wn-beat--turn .wn-label{ color:var(--green); }
 .wn-text{
   margin:0; max-width:24ch;
   font-family:var(--font-display); font-weight:500;
@@ -7070,7 +7067,6 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   color:rgba(251,248,242,.85);
   text-wrap:balance;
 }
-.wn-beat--turn .wn-text{ color:var(--paper); }
 .wn-text em{ font-style:italic; font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--green); }
 
 /* draw-on when the section comes into view (js/why-now.js adds .is-in) */
