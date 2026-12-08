@@ -7034,16 +7034,18 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   color:var(--paper);
   padding:clamp(72px,12vh,140px) clamp(20px,5vw,72px);
 }
-.why-now-inner{ max-width:1080px; margin:0 auto; text-align:center; }
+.why-now-inner{ max-width:1200px; margin:0 auto; text-align:center; }
 .why-now-title{ margin:0 auto clamp(28px,5vh,48px); color:var(--paper); }
 
 /* three simple beats: Then, Now, Next */
 .wn-beats{
+  --wn-gap:clamp(44px,5vw,64px);
   list-style:none; margin:0; padding:0;
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(14px,2vw,24px);
+  gap:var(--wn-gap);
 }
 .wn-beat{
+  position:relative;
   display:flex; flex-direction:column; align-items:center;
   padding:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px);
   border-radius:20px;
@@ -7069,6 +7071,17 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 }
 .wn-text em{ font-style:italic; font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--green); }
 
+/* a small arrow in the gap, leading from each beat to the next */
+.wn-beat:not(:last-child)::after{
+  content:"";
+  position:absolute; top:50%; right:calc(var(--wn-gap) / -2 - 17px);
+  width:34px; height:14px; margin-top:-7px;
+  background:rgba(251,248,242,.5);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 14' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h24M26 2.5 31 7l-5 4.5'/%3E%3Ccircle cx='2.5' cy='7' r='1.6' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 14' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h24M26 2.5 31 7l-5 4.5'/%3E%3Ccircle cx='2.5' cy='7' r='1.6' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events:none;
+}
+
 /* draw-on when the section comes into view (js/why-now.js adds .is-in) */
 .why-now.js-draw .wn-art [pathLength]{ stroke-dasharray:1; stroke-dashoffset:1; }
 .why-now.js-draw .wn-beat{ opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -7080,7 +7093,13 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 .why-now.js-draw.is-in .wn-beat:nth-child(3) .wn-art *{ transition-delay:.5s; }
 
 @media (max-width:760px){
-  .wn-beats{ grid-template-columns:1fr; }
+  .wn-beats{ grid-template-columns:1fr; --wn-gap:44px; }
+  .wn-beat:not(:last-child)::after{
+    top:auto; right:auto; left:50%;
+    bottom:calc(var(--wn-gap) / -2 - 7px);
+    margin:0 0 0 -17px;
+    transform:rotate(90deg);
+  }
   .wn-beat{ padding:24px 20px; }
   .wn-art{ width:80px; height:54px; margin-bottom:14px; }
 }
