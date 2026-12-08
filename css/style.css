@@ -7381,7 +7381,11 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 @media (max-width:760px){
   .hero-scrim{ background:rgba(17,31,38,.8); }
 }
-.hero-v-inner{ display:block; max-width:1180px; margin:0 auto; }
+.hero-v-inner{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(32px,5vw,80px); align-items:center;
+  max-width:1180px; margin:0 auto;
+}
 .hero-copy{ max-width:860px; }
 .hero-kicker{
   display:flex; align-items:center; gap:10px;
@@ -7442,6 +7446,117 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 @media (prefers-reduced-motion: reduce){
   .hero-idea{ transition:opacity .3s ease; transform:none; filter:none; }
   .hero-idea.is-leaving{ transform:none; filter:none; }
+}
+
+/* ---- hero play button (opens the film modal) ----
+   Green disc with two soft rings pulsing outward; the tooltip shows on
+   hover and keyboard focus. On narrow screens it sits under the buttons
+   with the tooltip text shown as a plain label (no hover on touch). */
+.hero-play-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; }
+.hero-play{
+  position:relative;
+  display:grid; place-items:center;
+  width:96px; height:96px; padding:0;
+  border:0; border-radius:50%;
+  background:var(--green); color:var(--ink);
+  cursor:pointer;
+  box-shadow:0 10px 40px rgba(0,0,0,.35), 0 0 0 8px rgba(110,224,170,.14);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, background .2s ease;
+}
+.hero-play-icon{ position:relative; z-index:1; margin-left:4px; }
+.hero-play-ring{
+  position:absolute; inset:0; border-radius:50%;
+  border:2px solid rgba(110,224,170,.55);
+  animation:heroPlayPulse 2.6s cubic-bezier(.2,.6,.3,1) infinite;
+  pointer-events:none;
+}
+.hero-play-ring--2{ animation-delay:1.3s; }
+@keyframes heroPlayPulse{
+  0%{ transform:scale(1); opacity:.9; }
+  100%{ transform:scale(1.9); opacity:0; }
+}
+.hero-play:hover{ transform:scale(1.07); background:#51D79E; box-shadow:0 14px 48px rgba(0,0,0,.4), 0 0 0 12px rgba(110,224,170,.18); }
+.hero-play:active{ transform:scale(.97); }
+.hero-play:focus-visible{ outline:2px solid var(--paper); outline-offset:6px; }
+.hero-play-tip{
+  position:absolute; bottom:calc(100% + 22px); left:50%;
+  width:max-content; max-width:240px;
+  padding:12px 16px;
+  border:1px solid rgba(251,248,242,.16);
+  border-radius:12px;
+  background:rgba(14,26,22,.82);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 12px 32px rgba(0,0,0,.3);
+  color:var(--paper);
+  font-size:.92rem; font-weight:600; line-height:1.4; text-align:center;
+  opacity:0; transform:translate(-50%,6px);
+  transition:opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1);
+  pointer-events:none;
+}
+.hero-play-tip::after{
+  content:""; position:absolute; top:100%; left:50%;
+  width:12px; height:12px; margin:-6px 0 0 -6px;
+  background:inherit; border:inherit; border-top:0; border-left:0;
+  transform:rotate(45deg);
+}
+.hero-play-wrap:hover .hero-play-tip,
+.hero-play:focus-visible + .hero-play-tip{ opacity:1; transform:translate(-50%,0); }
+@media (max-width:900px){
+  .hero-v-inner{ grid-template-columns:1fr; }
+  .hero-play-wrap{ flex-direction:row; justify-self:start; gap:18px; margin-top:4px; }
+  .hero-play{ width:64px; height:64px; flex:none; }
+  .hero-play-icon{ width:22px; height:22px; margin-left:3px; }
+  .hero-play-tip{
+    position:static; opacity:1; transform:none;
+    max-width:24ch; padding:0; border:0; background:none; box-shadow:none;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    text-align:left; font-size:.95rem;
+  }
+  .hero-play-tip::after{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-play-ring{ animation:none; opacity:0; }
+}
+
+/* ---- film modal ---- */
+.film-modal{
+  width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none;
+  margin:0; padding:clamp(16px,5vw,64px);
+  border:0; background:transparent;
+  place-items:center;
+  overflow:hidden;
+}
+.film-modal[open]{ display:grid; animation:filmFade .3s ease; }
+.film-modal::backdrop{
+  background:rgba(8,14,12,.86);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  animation:filmFade .3s ease;
+}
+.film-modal-frame{
+  width:min(1120px, 100%, calc((100dvh - 2*clamp(16px,5vw,64px)) * 16 / 9));
+  aspect-ratio:16/9;
+  border-radius:16px; overflow:hidden;
+  background:#000;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  animation:filmRise .45s cubic-bezier(.2,.7,.2,1);
+}
+.film-modal-video{ display:block; width:100%; height:100%; background:#000; }
+.film-modal-close{
+  position:fixed; top:clamp(12px,2.5vw,28px); right:clamp(12px,2.5vw,28px);
+  display:grid; place-items:center;
+  width:44px; height:44px; padding:0; border-radius:50%;
+  border:1px solid rgba(251,248,242,.25);
+  background:rgba(251,248,242,.1);
+  color:var(--paper); cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+.film-modal-close:hover{ background:rgba(251,248,242,.22); transform:rotate(90deg); }
+.film-modal-close:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+@keyframes filmFade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes filmRise{ from{ opacity:0; transform:translateY(18px) scale(.97); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){
+  .film-modal[open], .film-modal::backdrop, .film-modal-frame{ animation:none; }
+  .film-modal-close:hover{ transform:none; }
 }
 
 /* ================= PROOF STRIP (below the hero) ================= */

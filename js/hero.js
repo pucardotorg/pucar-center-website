@@ -5,7 +5,10 @@
    2. Background video: muted, looping, starts at a random point in the
       middle of the clip, and fades in only once it is actually playing
       (until then the poster frame shows).
-   3. One pause button stops both (WCAG 2.2.2). Reduced-motion visitors
+   3. A play button opens the film (with sound) in a modal <dialog>;
+      the background pauses while it is open. Esc, the close button or a
+      click outside the film dismisses it.
+   4. One pause button stops both (WCAG 2.2.2). Reduced-motion visitors
       start paused with the poster frame. Everything also pauses while the
       hero is off screen or the tab is hidden. */
 (function () {
@@ -112,4 +115,35 @@
     var r = hero.getBoundingClientRect();
     setVisible(!document.hidden && r.bottom > 0 && r.top < window.innerHeight);
   });
+
+  /* ---------- film modal ---------- */
+  var playBtn = document.getElementById("heroPlay");
+  var modal = document.getElementById("filmModal");
+  var film = document.getElementById("filmVideo");
+  var closeBtn = document.getElementById("filmClose");
+  if (playBtn && modal && film && typeof modal.showModal === "function") {
+    var wasPaused = false;
+    playBtn.addEventListener("click", function () {
+      if (!film.getAttribute("src")) film.setAttribute("src", film.getAttribute("data-src"));
+      wasPaused = paused;
+      setPaused(true);
+      modal.showModal();
+      document.body.classList.add("modal-open");
+      var p = film.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    var close = function () { if (modal.open) modal.close(); };
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    // click on the dimmed area (the dialog itself, not the film) closes it
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    modal.addEventListener("close", function () {
+      film.pause();
+      document.body.classList.remove("modal-open");
+      if (!wasPaused) setPaused(false);
+      playBtn.focus();
+    });
+  } else if (playBtn && film) {
+    // very old browsers without <dialog>: open the film file directly
+    playBtn.addEventListener("click", function () { window.location.href = film.getAttribute("data-src"); });
+  }
 })();
