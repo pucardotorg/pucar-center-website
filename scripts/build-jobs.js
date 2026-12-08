@@ -1853,7 +1853,7 @@ partnerStepsHtml() +
 function whoSection() {
   const team = JSON.parse(fs.readFileSync(path.join(ROOT, "content/team/team.json"), "utf8"));
   const people = team.map(function (p) {
-    return '      <li class="who-person"><img src="' + esc(p.photo) + '" alt="" loading="lazy" width="120" height="120" /><span class="who-name">' + esc(p.name) + '</span><span class="who-role">' + esc(p.role) + "</span></li>";
+    return '      <li class="who-person"><img src="' + esc(p.photo) + '" alt="" loading="lazy" width="120" height="120" /><span class="who-name">' + esc(p.name) + "</span></li>";
   }).join("\n");
   return '<section class="who" id="who" aria-labelledby="whoTitle">\n' +
     '  <div class="who-inner">\n' +
@@ -1871,7 +1871,7 @@ function whoSection() {
     '    <div class="who-team">\n' +
     '      <p class="ex-side-label">Meet the team</p>\n' +
     '      <ul class="who-people">\n' + people + "\n      </ul>\n" +
-    '      <a class="mission-card-link" href="/about/#team">Meet the whole team</a>\n' +
+    '      <a class="mission-card-link" href="/about/#team">Meet the team</a>\n' +
     "    </div>\n" +
     "  </div>\n" +
     "</section>\n";

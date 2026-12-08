@@ -7191,7 +7191,6 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
 @media (max-width:860px){ .partner-inner{ grid-template-columns:1fr; } }
 .partner-head .cta-row .btn-primary,
 .fc-invite .btn-primary,
-.closing-card--courts .btn-primary{ background:var(--forest); color:var(--paper); }
 .partner-head .cta-row .btn-primary:hover,
 .fc-invite .btn-primary:hover{ background:#1C3540; }
 .partner-steps{ list-style:none; margin:0; padding:0; display:grid; gap:14px; }
@@ -7248,36 +7247,6 @@ mark.mr-hit{ background:var(--pink-soft); color:inherit; border-radius:3px; padd
   font-family:var(--font-display); font-weight:600; font-size:.78rem; letter-spacing:.04em;
 }
 .iitk-mark-name{ font-family:var(--font-display); font-weight:600; font-size:1.12rem; letter-spacing:.01em; }
-
-/* closing calls to action */
-.closing{ background:var(--paper); padding:clamp(56px,9vh,110px) clamp(20px,5vw,72px); }
-.closing-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr; gap:16px; }
-@media (max-width:860px){ .closing-inner{ grid-template-columns:1fr; } }
-.closing-card{
-  padding:clamp(28px,4vw,48px);
-  border-radius:24px;
-  background:var(--cream);
-  border:1px solid var(--line);
-}
-.closing-card .btn-ghost{ border-color:rgba(36,30,26,.32); color:var(--ink); }
-.closing-card .btn-ghost:hover{ background:rgba(36,30,26,.06); }
-.closing-card--courts{ background:var(--forest); border-color:var(--forest); color:var(--paper); }
-.closing-card--courts .beat-eyebrow{ color:var(--green); }
-.closing-card--courts .closing-title{ color:var(--paper); }
-.closing-card--courts .closing-body{ color:rgba(251,248,242,.72); }
-.closing-card--courts .btn-primary{ background:var(--green); color:var(--ink); }
-.closing-card--courts .btn-primary:hover{ background:#51D79E; }
-.closing-card--courts .btn-ghost{ border-color:rgba(251,248,242,.4); color:var(--paper); }
-.closing-card--courts .btn-ghost:hover{ background:rgba(251,248,242,.12); }
-.closing-title{
-  font-family:var(--font-display);
-  font-weight:500;
-  font-size:clamp(1.6rem,3vw,2.3rem);
-  line-height:1.1;
-  margin:8px 0 10px;
-  color:var(--ink);
-}
-.closing-body{ margin:0; font-size:1.05rem; line-height:1.55; color:var(--ink-soft); }
 
 /* footer: full-name lockup and host marks */
 .footer-top .wordmark--full{ font-size:30px; }
