@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Source+Sans+3:wght@400;500;600;700&family=Comic+Relief&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=mxecoic8" />
+<link rel="stylesheet" href="css/style.css?v=mxecr37b" />
 <link rel="icon" type="image/png" href="/assets/pucar-new-favicon.png" />
 <link rel="apple-touch-icon" href="/assets/pucar-new-favicon.png" />
 </head>
@@ -185,8 +185,12 @@
         <h1 class="hero-title">
           <span class="visually-hidden">The courts of the future, built today.</span>
           <span class="hero-pre" aria-hidden="true">In the courts of the future,</span>
-          <span class="hero-rotator" id="heroRotator" aria-hidden="true"><span class="hero-idea is-active">evidence is connected, not collected.</span></span>
+          <span class="hero-rotator" id="heroRotator" aria-hidden="true"><span class="hero-idea is-active">evidence is connected, not collected.</span><span class="hero-idea">the court texts and calls, like it cares.</span><span class="hero-idea">justice is open 24x7, wherever you are.</span><span class="hero-idea">every hearing moves your case forward.</span><span class="hero-idea">you always know what happens next, and when.</span><span class="hero-idea">a summons reaches you in minutes, not months.</span></span>
         </h1>
+        <!-- The future we imagine: these six ideas rotate in the headline.
+             PLACEHOLDER: only the first two come from the copy doc; the other
+             four stand in until the team picks ideas "from the calendar". -->
+        <ul class="visually-hidden" aria-label="The future we imagine"><li>In the courts of the future, evidence is connected, not collected.</li><li>In the courts of the future, the court texts and calls, like it cares.</li><li>In the courts of the future, justice is open 24x7, wherever you are.</li><li>In the courts of the future, every hearing moves your case forward.</li><li>In the courts of the future, you always know what happens next, and when.</li><li>In the courts of the future, a summons reaches you in minutes, not months.</li></ul>
         <p class="intro-hook hero-hook">The PUCAR Centre is a transformation partner to courts, working alongside court teams to deliver change that lasts.</p>
         <div class="intro-actions cta-row">
           <a class="btn btn-primary btn-with-icon" href="/dristi/">See what&rsquo;s possible <span class="btn-arrow" aria-hidden="true">→</span></a>
@@ -309,101 +313,43 @@
     </div>
   </section>
   <!-- ================= WHY NOW =================
-       Three illustrated beats (copy doc wording). Line drawings draw on
-       when the section scrolls into view (js/why-now.js); the third beat,
-       the answer, is the lit one. -->
+       Three simple beats (copy doc wording): Then, Now, Next. Each has a
+       small line drawing that draws on when the section scrolls into view
+       (js/why-now.js); the third beat, the answer, is the lit one. -->
   <section class="why-now" id="why-now" aria-labelledby="whyNowTitle">
     <div class="why-now-inner">
-      <h2 class="beat-eyebrow why-now-eyebrow" id="whyNowTitle">Why now</h2>
+      <h2 class="section-title why-now-title" id="whyNowTitle">Why now</h2>
       <ol class="wn-beats">
         <li class="wn-beat">
-          <svg class="wn-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-            <path pathLength="1" d="M36 124h168"/>
-            <rect pathLength="1" x="60" y="96" width="120" height="24" rx="3"/>
-            <rect pathLength="1" x="52" y="72" width="132" height="24" rx="3"/>
-            <rect pathLength="1" x="64" y="48" width="112" height="24" rx="3"/>
-            <path pathLength="1" d="M74 60h34M66 84h50M74 108h40"/>
-            <path pathLength="1" class="wn-accent" d="M150 48v72M150 46c-12-12-24-5-16 3M150 46c12-12 24-5 16 3"/>
-            <path pathLength="1" class="wn-faint" d="M188 40c8-4 14 2 10 8M44 58c-6-4-2-12 6-10"/>
+          <svg class="wn-art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+            <rect pathLength="1" x="26" y="52" width="68" height="14" rx="2"/>
+            <rect pathLength="1" x="20" y="36" width="80" height="14" rx="2"/>
+            <rect pathLength="1" x="30" y="20" width="60" height="14" rx="2"/>
           </svg>
-          <p class="wn-label">The past</p>
+          <p class="wn-label">Then</p>
           <p class="wn-text">Our courts were designed for a different century.</p>
         </li>
         <li class="wn-beat">
-          <svg class="wn-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-            <path pathLength="1" d="M36 124h168"/>
-            <path pathLength="1" class="wn-accent" d="M44 112 76 104 104 108 132 84 160 74 196 32"/>
-            <path pathLength="1" class="wn-faint" d="M132 84l14 18M160 74l18 12M160 74l-6-18M196 32l12 10M196 32l-14-4"/>
-            <circle pathLength="1" cx="76" cy="104" r="3.5"/>
-            <circle pathLength="1" cx="104" cy="108" r="3.5"/>
-            <circle pathLength="1" cx="132" cy="84" r="4.5"/>
-            <circle pathLength="1" cx="160" cy="74" r="5.5"/>
-            <circle pathLength="1" class="wn-accent" cx="196" cy="32" r="7"/>
-            <circle pathLength="1" class="wn-faint" cx="146" cy="102" r="3"/>
-            <circle pathLength="1" class="wn-faint" cx="178" cy="86" r="3"/>
-            <circle pathLength="1" class="wn-faint" cx="154" cy="56" r="3"/>
-            <circle pathLength="1" class="wn-faint" cx="208" cy="42" r="3"/>
-            <circle pathLength="1" class="wn-faint" cx="182" cy="28" r="3"/>
+          <svg class="wn-art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M18 62 44 48 64 54 98 20"/>
+            <path pathLength="1" d="M84 20h14v14"/>
           </svg>
-          <p class="wn-label">The pressure</p>
+          <p class="wn-label">Now</p>
           <p class="wn-text">The pace of change will bring more disputes, and more complex ones.</p>
         </li>
         <li class="wn-beat wn-beat--turn">
-          <svg class="wn-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-            <circle class="wn-orbit" cx="120" cy="78" r="52"/>
-            <circle pathLength="1" class="wn-accent" cx="120" cy="66" r="11"/>
-            <path pathLength="1" class="wn-accent" d="M98 104c0-15 10-24 22-24s22 9 22 24"/>
-            <rect pathLength="1" x="160" y="36" width="16" height="26" rx="3"/>
-            <path pathLength="1" d="M60 52h18v22H60zM64 59h10M64 65h8"/>
-            <path pathLength="1" d="M52 92l14-8 14 8zM55 96v14M61 96v14M71 96v14M77 96v14M50 112h32"/>
-            <path pathLength="1" d="M164 94h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-12l-6 6v-6h-4a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4zM168 101h14M168 106h9"/>
-            <circle class="wn-node" cx="120" cy="26" r="3.5"/>
+          <svg class="wn-art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+            <circle pathLength="1" cx="60" cy="40" r="30"/>
+            <circle pathLength="1" cx="60" cy="33" r="8"/>
+            <path pathLength="1" d="M45 58c0-9 7-15 15-15s15 6 15 15"/>
           </svg>
-          <p class="wn-label">The answer</p>
+          <p class="wn-label">Next</p>
           <p class="wn-text">The problem is design. Justice must be <em>redesigned around people.</em></p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ================= THE FUTURE WE IMAGINE =================
-       PLACEHOLDER: the doc asks for five or six ideas "drawn from the ideas
-       in the calendar". Only the first two come from the doc; the other four
-       are drafts to swap for the calendar's ideas. -->
-  <section class="future" id="future" aria-labelledby="futureTitle">
-    <div class="future-inner">
-      <div class="section-head">
-        <p class="beat-eyebrow">The future we imagine</p>
-        <h2 class="section-title" id="futureTitle">Ideas we believe in, and are <em>working to make real.</em></h2>
-      </div>
-      <ul class="future-grid">
-        <li class="future-card">
-          <span class="future-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="24" r="5"/><circle cx="38" cy="11" r="5"/><circle cx="38" cy="37" r="5"/><path d="M14.5 21.8 33.5 13.2M14.5 26.2l19 8.6M38 16v16"/></svg></span>
-          <p class="future-idea">Evidence is connected, not collected.</p>
-        </li>
-        <li class="future-card">
-          <span class="future-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="5" width="22" height="38" rx="4"/><path d="M21 37h6"/><path d="M19 15h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-6l-4 3v-3a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg></span>
-          <p class="future-idea">The court texts and calls, like it cares.</p>
-        </li>
-        <li class="future-card">
-          <span class="future-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg></span>
-          <p class="future-idea">Justice is open 24x7, wherever you are.</p>
-        </li>
-        <li class="future-card">
-          <span class="future-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36h10v-9h10v-9h10V9"/><path d="m31 14 5-5 5 5"/></svg></span>
-          <p class="future-idea">Every hearing moves your case forward.</p>
-        </li>
-        <li class="future-card">
-          <span class="future-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="m18 30 4 4 8-8"/></svg></span>
-          <p class="future-idea">You always know what happens next, and when.</p>
-        </li>
-        <li class="future-card">
-          <span class="future-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 6 20 28M42 6 28 42l-8-14-14-8Z"/></svg></span>
-          <p class="future-idea">A summons reaches you in minutes, not months.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
 
   <!-- ================= HOW WE THINK ================= -->
   <section class="how-think" id="how-we-think" aria-labelledby="howThinkTitle">
@@ -737,7 +683,6 @@
     </div>
     <div class="footer-col">
       <p class="footer-col-title">Our Work</p>
-      <a href="/#future">The future we imagine</a>
       <a class="footer-live-link" href="/dristi/"><span class="board-live" aria-hidden="true"></span>24x7 ON Court, Kollam</a>
       <a class="footer-live-link" href="/model-rules/"><span class="board-live" aria-hidden="true"></span>Model Rules for 24x7 ON Courts</a>
       <a class="footer-live-link" href="/sc-ai-policy/"><span class="board-live" aria-hidden="true"></span>Our comments on the SC's AI policy</a>
@@ -758,15 +703,15 @@
   <p class="footer-copy"><span class="footer-legal">The PUCAR Centre is hosted at the Indian Institute of Technology Kanpur, in partnership with <a href="https://www.agami.in" target="_blank" rel="noopener">Agami</a> (the tradename of Vayam Forum for Citizenship, a registered Section 8 non-profit), and funded by philanthropy. Everything it creates is a public good.</span><br />© 2026 PUCAR &ndash; Centre for Digital Innovation in Justice.</p>
 </footer>
 
-<script src="js/india-map-data.js?v=mxecoic8"></script>
-<script src="js/india-map.js?v=mxecoic8"></script>
-<script src="js/why-now.js?v=mxecoic8"></script>
-<script src="js/reach-scrolly.js?v=mxecoic8"></script>
-<script src="js/script.js?v=mxecoic8"></script>
-<script src="js/mobile-nav.js?v=mxecoic8"></script>
-<script src="js/view-toggle.js?v=mxecoic8"></script>
-<script src="js/resources.js?v=mxecoic8"></script>
-<script src="js/contact.js?v=mxecoic8"></script>
-<script src="js/hero.js?v=mxecoic8"></script>
+<script src="js/india-map-data.js?v=mxecr37b"></script>
+<script src="js/india-map.js?v=mxecr37b"></script>
+<script src="js/why-now.js?v=mxecr37b"></script>
+<script src="js/reach-scrolly.js?v=mxecr37b"></script>
+<script src="js/script.js?v=mxecr37b"></script>
+<script src="js/mobile-nav.js?v=mxecr37b"></script>
+<script src="js/view-toggle.js?v=mxecr37b"></script>
+<script src="js/resources.js?v=mxecr37b"></script>
+<script src="js/contact.js?v=mxecr37b"></script>
+<script src="js/hero.js?v=mxecr37b"></script>
 </body>
 </html>

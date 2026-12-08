@@ -1,7 +1,7 @@
 /* PUCAR Centre homepage hero (Dec 2026)
    1. Rotating ideas: "In the courts of the future, <idea>". The ideas are
-      read from the "future we imagine" cards (.future-idea) further down
-      the page, so editing those cards updates the hero as well.
+      written as .hero-idea spans inside #heroRotator in index.html
+      (edit them there; a screen-reader list sits just after the h1).
    2. Background video: muted, looping, starts at a random point in the
       middle of the clip, and fades in only once it is actually playing
       (until then the poster frame shows).
@@ -22,7 +22,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- ideas ---------- */
-  var ideas = Array.prototype.map.call(document.querySelectorAll(".future-idea"), function (el) {
+  var ideas = Array.prototype.map.call(rot.querySelectorAll(".hero-idea"), function (el) {
     var t = (el.textContent || "").trim();
     // "Evidence is..." -> "evidence is..." to follow "In the courts of the future,"
     return /^[A-Z](?![A-Z0-9])/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; // keeps acronyms (DRISTI, ON Court)
